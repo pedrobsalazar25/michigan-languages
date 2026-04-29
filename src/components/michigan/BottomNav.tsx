@@ -95,10 +95,10 @@ export default function BottomNav() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contactar por WhatsApp"
-                className="relative -mt-7 h-16 w-16 rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_rgba(37,211,102,0.5)] flex items-center justify-center hover:bg-[#1ebe5a] active:scale-95 transition-all"
+                className="relative -mt-7 h-16 w-16 rounded-full bg-primary text-primary-foreground shadow-[0_10px_24px_hsl(var(--primary)/0.45)] flex items-center justify-center hover:bg-primary-hover hover:shadow-[0_12px_28px_hsl(var(--primary)/0.55)] active:scale-95 transition-all"
               >
                 <span className="absolute -top-0.5 -right-0.5 h-3 w-3">
-                  <span className="absolute inset-0 rounded-full bg-green-300 animate-ping opacity-75" />
+                  <span className="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-75" />
                   <span className="relative inline-flex h-3 w-3 rounded-full bg-green-500 border-2 border-white" />
                 </span>
                 <WhatsAppIcon size={28} />
