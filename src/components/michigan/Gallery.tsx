@@ -5,6 +5,13 @@ import g4 from "@/assets/michigan/gallery-04.jpg";
 import g5 from "@/assets/michigan/gallery-05.jpg";
 import g6 from "@/assets/michigan/gallery-06.jpg";
 import g7 from "@/assets/michigan/gallery-07.jpg";
+import g1w from "@/assets/michigan/gallery-01.webp";
+import g2w from "@/assets/michigan/gallery-02.webp";
+import g3w from "@/assets/michigan/gallery-03.webp";
+import g4w from "@/assets/michigan/gallery-04.webp";
+import g5w from "@/assets/michigan/gallery-05.webp";
+import g6w from "@/assets/michigan/gallery-06.webp";
+import g7w from "@/assets/michigan/gallery-07.webp";
 
 export default function Gallery() {
   return (
@@ -18,31 +25,34 @@ export default function Gallery() {
         </div>
 
         <div className="reveal grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 [grid-auto-rows:160px] md:[grid-auto-rows:200px]">
-          <Tile src={g1} alt="Estudiantes en clase de inglés en Michigan Languages Center, Maturín" className="col-span-2 row-span-2" />
-          <Tile src={g2} alt="Actividad grupal de práctica de inglés en aula de Michigan Languages Center" />
-          <Tile src={g3} alt="Profesor explicando inglés a estudiantes en Maturín" />
-          <Tile src={g4} alt="Instalaciones modernas de Michigan Languages Center en Maturín" className="row-span-2" />
-          <Tile src={g5} alt="Estudiantes participando en taller de conversación en inglés" />
-          <Tile src={g6} alt="Ceremonia de entrega de certificados de inglés Michigan" />
-          <Tile src={g7} alt="Evento académico de Michigan Languages Center con estudiantes y profesores" className="col-span-2" />
+          <Tile src={g1} webp={g1w} alt="Estudiantes en clase de inglés en Michigan Languages Center, Maturín" className="col-span-2 row-span-2" />
+          <Tile src={g2} webp={g2w} alt="Actividad grupal de práctica de inglés en aula de Michigan Languages Center" />
+          <Tile src={g3} webp={g3w} alt="Profesor explicando inglés a estudiantes en Maturín" />
+          <Tile src={g4} webp={g4w} alt="Instalaciones modernas de Michigan Languages Center en Maturín" className="row-span-2" />
+          <Tile src={g5} webp={g5w} alt="Estudiantes participando en taller de conversación en inglés" />
+          <Tile src={g6} webp={g6w} alt="Ceremonia de entrega de certificados de inglés Michigan" />
+          <Tile src={g7} webp={g7w} alt="Evento académico de Michigan Languages Center con estudiantes y profesores" className="col-span-2" />
         </div>
       </div>
     </section>
   );
 }
 
-function Tile({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+function Tile({ src, webp, alt, className = "" }: { src: string; webp: string; alt: string; className?: string }) {
   return (
     <div className={`group relative overflow-hidden rounded-2xl shadow-card ${className}`}>
-      <img
-        src={src}
-        alt={alt}
-        width={800}
-        height={600}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        <source srcSet={webp} type="image/webp" />
+        <img
+          src={src}
+          alt={alt}
+          width={800}
+          height={600}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
     </div>
   );
