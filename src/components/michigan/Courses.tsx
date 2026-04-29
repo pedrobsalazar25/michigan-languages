@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { BookOpen, Users, ArrowRight, Clock, CalendarDays, GraduationCap, CheckCircle2, MessageCircle } from "lucide-react";
 import {
   Dialog,
@@ -7,9 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import c1 from "@/assets/michigan/curso-michigan-1.jpg";
-import c2 from "@/assets/michigan/curso-michigan-3.jpg";
-import c3 from "@/assets/michigan/curso-michigan-2.jpg";
+import { courses as sharedCourses, type Course as SharedCourse } from "@/data/courses";
 
 type Course = {
   img: string;
