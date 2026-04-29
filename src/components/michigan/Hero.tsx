@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, GraduationCap, Briefcase, Monitor, Award, type LucideIcon } from "lucide-react";
 import heroKids from "@/assets/michigan/hero-kids.jpg";
 import heroAdults from "@/assets/michigan/hero-adults.jpg";
 import heroOnline from "@/assets/michigan/hero-online.jpg";
@@ -11,6 +11,8 @@ type Slide = {
   titleStart: string;
   titleAccent: string;
   description: string;
+  navLabel: string;
+  navIcon: LucideIcon;
 };
 
 const slides: Slide[] = [
@@ -21,6 +23,8 @@ const slides: Slide[] = [
     titleAccent: "futuro sin límites",
     description:
       "Programas diseñados para que niños y jóvenes aprendan jugando, ganen confianza y construyan una base sólida para toda la vida.",
+    navLabel: "Niños",
+    navIcon: GraduationCap,
   },
   {
     image: heroAdults,
@@ -29,6 +33,8 @@ const slides: Slide[] = [
     titleAccent: "con inglés real",
     description:
       "Cursos prácticos enfocados en negocios, viajes y comunicación profesional. Aprende lo que de verdad vas a usar.",
+    navLabel: "Adultos",
+    navIcon: Briefcase,
   },
   {
     image: heroOnline,
@@ -37,6 +43,8 @@ const slides: Slide[] = [
     titleAccent: "con el mismo nivel",
     description:
       "Mismo profesor, mismo método, misma calidad — ahora desde tu casa, tu trabajo o cualquier lugar del mundo.",
+    navLabel: "Online",
+    navIcon: Monitor,
   },
   {
     image: heroCert,
@@ -45,6 +53,8 @@ const slides: Slide[] = [
     titleAccent: "saben enseñar inglés",
     description:
       "Preparación intensiva y personalizada para los exámenes internacionales que abren puertas a universidades y trabajos en el exterior.",
+    navLabel: "Certificaciones",
+    navIcon: Award,
   },
 ];
 
@@ -168,36 +178,44 @@ export default function Hero() {
             />
           </div>
 
-          {/* Progress bars */}
+          {/* Slide navigation buttons with active state + progress */}
           <div
-            className="mt-10 flex items-center gap-3"
+            className="mt-10 flex flex-wrap gap-2 sm:gap-3"
             role="tablist"
-            aria-label="Seleccionar diapositiva"
+            aria-label="Seleccionar audiencia"
           >
-            {slides.map((s, i) => (
-              <button
-                key={i}
-                role="tab"
-                aria-selected={i === index}
-                aria-label={`Ir a: ${s.eyebrow}`}
-                onClick={() => goTo(i)}
-                className="relative h-1 flex-1 max-w-[64px] rounded-full bg-white/25 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-coral"
-              >
-                <span
-                  key={`${i}-${index}`}
-                  className={`absolute inset-y-0 left-0 bg-white rounded-full ${
-                    i === index
-                      ? "animate-[heroProgress_6500ms_linear_forwards]"
-                      : i < index
-                      ? "w-full"
-                      : "w-0"
+            {slides.map((s, i) => {
+              const Icon = s.navIcon;
+              const active = i === index;
+              return (
+                <button
+                  key={i}
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Ir a: ${s.eyebrow}`}
+                  onClick={() => goTo(i)}
+                  className={`group relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium overflow-hidden transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                    active
+                      ? "bg-white text-navy shadow-lg"
+                      : "border border-white/30 bg-white/5 text-white/85 hover:bg-white/15 hover:text-white backdrop-blur"
                   }`}
-                  style={{
-                    animationPlayState: paused && i === index ? "paused" : "running",
-                  }}
-                />
-              </button>
-            ))}
+                >
+                  <Icon size={16} className="relative z-10" />
+                  <span className="relative z-10">{s.navLabel}</span>
+                  {/* Progress fill on active */}
+                  {active && (
+                    <span
+                      key={`fill-${index}`}
+                      className="absolute inset-y-0 left-0 bg-coral/20 animate-[heroProgress_6500ms_linear_forwards]"
+                      style={{
+                        animationPlayState: paused ? "paused" : "running",
+                      }}
+                      aria-hidden
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
