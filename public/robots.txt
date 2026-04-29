@@ -12,3 +12,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /api/
+
+Sitemap: https://michigan-bloom-landing.lovable.app/sitemap.xml
+Host: https://michigan-bloom-landing.lovable.app
