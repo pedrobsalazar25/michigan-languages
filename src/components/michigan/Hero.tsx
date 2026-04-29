@@ -4,9 +4,14 @@ import heroKids from "@/assets/michigan/hero-kids.jpg";
 import heroAdults from "@/assets/michigan/hero-adults.jpg";
 import heroOnline from "@/assets/michigan/hero-online.jpg";
 import heroCert from "@/assets/michigan/hero-cert.jpg";
+import heroKidsW from "@/assets/michigan/hero-kids.webp";
+import heroAdultsW from "@/assets/michigan/hero-adults.webp";
+import heroOnlineW from "@/assets/michigan/hero-online.webp";
+import heroCertW from "@/assets/michigan/hero-cert.webp";
 
 type Slide = {
   image: string;
+  imageWebp: string;
   eyebrow: string;
   titleStart: string;
   titleAccent: string;
