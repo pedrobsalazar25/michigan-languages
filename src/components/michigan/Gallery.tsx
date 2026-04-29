@@ -18,27 +18,30 @@ export default function Gallery() {
         </div>
 
         <div className="reveal grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 [grid-auto-rows:160px] md:[grid-auto-rows:200px]">
-          <Tile src={g1} className="col-span-2 row-span-2" />
-          <Tile src={g2} />
-          <Tile src={g3} />
-          <Tile src={g4} className="row-span-2" />
-          <Tile src={g5} />
-          <Tile src={g6} />
-          <Tile src={g7} className="col-span-2" />
+          <Tile src={g1} alt="Estudiantes en clase de inglés en Michigan Languages Center, Maturín" className="col-span-2 row-span-2" />
+          <Tile src={g2} alt="Actividad grupal de práctica de inglés en aula de Michigan Languages Center" />
+          <Tile src={g3} alt="Profesor explicando inglés a estudiantes en Maturín" />
+          <Tile src={g4} alt="Instalaciones modernas de Michigan Languages Center en Maturín" className="row-span-2" />
+          <Tile src={g5} alt="Estudiantes participando en taller de conversación en inglés" />
+          <Tile src={g6} alt="Ceremonia de entrega de certificados de inglés Michigan" />
+          <Tile src={g7} alt="Evento académico de Michigan Languages Center con estudiantes y profesores" className="col-span-2" />
         </div>
       </div>
     </section>
   );
 }
 
-function Tile({ src, className = "" }: { src: string; className?: string }) {
+function Tile({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
     <div className={`group relative overflow-hidden rounded-2xl shadow-card ${className}`}>
       <img
         src={src}
-        alt=""
+        alt={alt}
+        width={800}
+        height={600}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         loading="lazy"
+        decoding="async"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
     </div>

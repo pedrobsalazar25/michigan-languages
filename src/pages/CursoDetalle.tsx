@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -19,77 +20,53 @@ import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
 import { courses } from "@/data/courses";
 
+const SITE_URL = "https://michigan-bloom-landing.lovable.app";
+
 const CursoDetalle = () => {
   const { slug } = useParams<{ slug: string }>();
   const course = courses.find((c) => c.slug === slug);
   const others = courses.filter((c) => c.slug !== slug);
 
   useEffect(() => {
-    if (!course) return;
-
-    document.title = `${course.title} — ${course.level} | Michigan Languages Center`;
-    const desc = `${course.description} Duración: ${course.duration}. Modalidad: ${course.mode}. Inscripciones abiertas en Maturín.`;
-
-    const upsertMeta = (selector: string, attrs: Record<string, string>) => {
-      let m = document.head.querySelector(selector) as HTMLMetaElement | null;
-      if (!m) {
-        m = document.createElement("meta");
-        document.head.appendChild(m);
-      }
-      Object.entries(attrs).forEach(([k, v]) => m!.setAttribute(k, v));
-    };
-
-    upsertMeta('meta[name="description"]', { name: "description", content: desc });
-    upsertMeta('meta[property="og:title"]', { property: "og:title", content: document.title });
-    upsertMeta('meta[property="og:description"]', { property: "og:description", content: desc });
-    upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: document.title });
-    upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: desc });
-
-    let canonical = document.head.querySelector(
-      'link[rel="canonical"]',
-    ) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = `${window.location.origin}/cursos/${course.slug}`;
-
-    // JSON-LD Course schema
-    const existing = document.getElementById("course-jsonld");
-    if (existing) existing.remove();
-    const script = document.createElement("script");
-    script.id = "course-jsonld";
-    script.type = "application/ld+json";
-    script.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Course",
-      name: course.title,
-      description: course.description,
-      provider: {
-        "@type": "EducationalOrganization",
-        name: "Michigan Languages Center",
-        sameAs: "https://michigan-bloom-landing.lovable.app/",
-      },
-      educationalLevel: course.level,
-      timeRequired: course.duration,
-      offers: {
-        "@type": "Offer",
-        price: course.price.replace(/[^0-9.]/g, ""),
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-      },
-    });
-    document.head.appendChild(script);
-
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-
-    return () => {
-      document.getElementById("course-jsonld")?.remove();
-    };
-  }, [course]);
+  }, [slug]);
 
   if (!course) return <Navigate to="/cursos" replace />;
+
+  const pageTitle = `${course.title} — ${course.level} | Michigan Languages Center`;
+  const pageDesc = `${course.description} Duración: ${course.duration}. Modalidad: ${course.mode}. Inscripciones abiertas en Maturín.`;
+  const canonicalUrl = `${SITE_URL}/cursos/${course.slug}`;
+
+  const courseSchema = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.title,
+    description: course.description,
+    provider: {
+      "@type": "EducationalOrganization",
+      name: "Michigan Languages Center",
+      sameAs: SITE_URL,
+    },
+    educationalLevel: course.level,
+    timeRequired: course.duration,
+    offers: {
+      "@type": "Offer",
+      price: course.price.replace(/[^0-9.]/g, ""),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: canonicalUrl,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Cursos", item: `${SITE_URL}/cursos` },
+      { "@type": "ListItem", position: 3, name: course.title, item: canonicalUrl },
+    ],
+  };
 
   const waUrl = `https://wa.me/34604065849?text=${encodeURIComponent(
     `Hola, quiero inscribirme en el "${course.title}" (${course.level}). ¿Podrían darme más información?`,
@@ -97,6 +74,20 @@ const CursoDetalle = () => {
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDesc} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDesc} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="article" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDesc} />
+        <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      </Helmet>
+
       <Header />
 
       <main>
@@ -105,7 +96,11 @@ const CursoDetalle = () => {
           <div className="absolute inset-0">
             <img
               src={course.img}
-              alt={course.title}
+              alt={`${course.title} — ${course.level}`}
+              width={1920}
+              height={1080}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/75 to-burgundy/70" />

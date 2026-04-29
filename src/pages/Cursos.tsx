@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -17,39 +18,36 @@ import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
 import { courses } from "@/data/courses";
 
+const SITE_URL = "https://michigan-bloom-landing.lovable.app";
+const TITLE =
+  "Cursos de inglés en Maturín — Niveles, duración y modalidad | Michigan Languages Center";
+const DESCRIPTION =
+  "Conoce todos los cursos de inglés de Michigan Languages Center: niveles A1 a C2 (MCER), duración, horarios y modalidad presencial u online. Inscripciones abiertas en Maturín.";
+
 const Cursos = () => {
   useEffect(() => {
-    document.title =
-      "Cursos de inglés en Maturín — Niveles, duración y modalidad | Michigan Languages Center";
-
-    const desc =
-      "Conoce todos los cursos de inglés de Michigan Languages Center: niveles A1 a C2 (MCER), duración, horarios y modalidad presencial u online. Inscripciones abiertas en Maturín.";
-
-    const upsertMeta = (selector: string, attrs: Record<string, string>) => {
-      let m = document.head.querySelector(selector) as HTMLMetaElement | null;
-      if (!m) {
-        m = document.createElement("meta");
-        document.head.appendChild(m);
-      }
-      Object.entries(attrs).forEach(([k, v]) => m!.setAttribute(k, v));
-    };
-
-    upsertMeta('meta[name="description"]', { name: "description", content: desc });
-    upsertMeta('meta[property="og:title"]', { property: "og:title", content: document.title });
-    upsertMeta('meta[property="og:description"]', { property: "og:description", content: desc });
-
-    let canonical = document.head.querySelector(
-      'link[rel="canonical"]',
-    ) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = window.location.origin + "/cursos";
-
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, []);
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Cursos", item: `${SITE_URL}/cursos` },
+    ],
+  };
+
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: courses.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE_URL}/cursos/${c.slug}`,
+      name: c.title,
+    })),
+  };
 
   const waMessage = (title: string, level: string) =>
     `https://wa.me/34604065849?text=${encodeURIComponent(
@@ -58,6 +56,19 @@ const Cursos = () => {
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
+      <Helmet>
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={`${SITE_URL}/cursos`} />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:url" content={`${SITE_URL}/cursos`} />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
+      </Helmet>
+
       <Header />
 
       <main>
