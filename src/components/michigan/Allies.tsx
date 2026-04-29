@@ -73,7 +73,7 @@ function AllyCard({ a }: { a: Ally }) {
 
 export default function Allies() {
   return (
-    <section id="sedes" className="py-24 md:py-32 bg-background">
+    <section id="sedes" className="pt-24 md:pt-32 pb-32 md:pb-40 bg-gradient-to-b from-background via-background to-primary relative">
       <div className="container">
         <div className="max-w-2xl mb-14">
           <div className="reveal section-label mb-5">Sedes aliadas</div>
@@ -92,9 +92,9 @@ export default function Allies() {
         {/* Tablet & mobile: carousel */}
         <div className="lg:hidden">
           <Carousel opts={{ align: "start", loop: true }} className="w-full">
-            <CarouselContent className="-ml-4">
+            <CarouselContent className="-ml-4 py-2">
               {allies.map((a, i) => (
-                <CarouselItem key={i} className="pl-4 basis-full sm:basis-1/2">
+                <CarouselItem key={i} className="pl-4 basis-full sm:basis-1/2 h-auto">
                   <AllyCard a={a} />
                 </CarouselItem>
               ))}
