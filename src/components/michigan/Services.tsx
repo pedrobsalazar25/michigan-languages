@@ -4,14 +4,20 @@ import touchscreen from "@/assets/michigan/icon-touchscreen.png";
 import university from "@/assets/michigan/icon-university.png";
 import learning from "@/assets/michigan/icon-learning.png";
 import lab from "@/assets/michigan/icon-lab.png";
+import audiobookW from "@/assets/michigan/icon-audiobook.webp";
+import testW from "@/assets/michigan/icon-test.webp";
+import touchscreenW from "@/assets/michigan/icon-touchscreen.webp";
+import universityW from "@/assets/michigan/icon-university.webp";
+import learningW from "@/assets/michigan/icon-learning.webp";
+import labW from "@/assets/michigan/icon-lab.webp";
 
 const services = [
-  { icon: audiobook, title: "Apoyo Audiovisual", body: "Recursos audiovisuales modernos que enriquecen cada lección y aceleran el aprendizaje." },
-  { icon: test, title: "Evaluaciones Continuas", body: "Instructores que realizan seguimiento constante para garantizar la excelencia de tu progreso." },
-  { icon: touchscreen, title: "Flexibilidad Total", body: "Métodos que se adaptan a tu ritmo de aprendizaje y a tu disponibilidad de tiempo." },
-  { icon: university, title: "Modalidades Presencial y Online", body: "Clases presenciales en Maturín o a través de WhatsApp. Tú eliges cómo aprender." },
-  { icon: learning, title: "Certificaciones", body: "Reconocidos por entes nacionales e internacionales en diversos países." },
-  { icon: lab, title: "Laboratorio Virtual", body: "Virtualización exitosa y proactiva de actividades y prácticas complementarias." },
+  { icon: audiobook, iconWebp: audiobookW, title: "Apoyo Audiovisual", body: "Recursos audiovisuales modernos que enriquecen cada lección y aceleran el aprendizaje." },
+  { icon: test, iconWebp: testW, title: "Evaluaciones Continuas", body: "Instructores que realizan seguimiento constante para garantizar la excelencia de tu progreso." },
+  { icon: touchscreen, iconWebp: touchscreenW, title: "Flexibilidad Total", body: "Métodos que se adaptan a tu ritmo de aprendizaje y a tu disponibilidad de tiempo." },
+  { icon: university, iconWebp: universityW, title: "Modalidades Presencial y Online", body: "Clases presenciales en Maturín o a través de WhatsApp. Tú eliges cómo aprender." },
+  { icon: learning, iconWebp: learningW, title: "Certificaciones", body: "Reconocidos por entes nacionales e internacionales en diversos países." },
+  { icon: lab, iconWebp: labW, title: "Laboratorio Virtual", body: "Virtualización exitosa y proactiva de actividades y prácticas complementarias." },
 ];
 
 export default function Services() {
