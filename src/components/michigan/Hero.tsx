@@ -220,8 +220,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* curve bottom */}
-      <div className="absolute bottom-0 inset-x-0 h-16 bg-background [clip-path:ellipse(75%_100%_at_50%_100%)] z-10" />
+      {/* curve bottom — matches Stats section background for seamless transition */}
+      <div className="absolute -bottom-px inset-x-0 h-16 bg-blush dark:bg-secondary [clip-path:ellipse(75%_100%_at_50%_100%)] z-10" />
 
       <style>{`
         @keyframes heroProgress {
