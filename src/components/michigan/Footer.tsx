@@ -1,12 +1,15 @@
 import { Instagram, Youtube, MapPin, Phone, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 import logoWhite from "@/assets/michigan/logo-white.png";
 
 const navLinks = [
-  { href: "#nosotros", label: "Nosotros" },
-  { href: "#cursos", label: "Cursos" },
-  { href: "#metodo", label: "Método" },
-  { href: "#galeria", label: "Galería" },
-  { href: "#sedes", label: "Sedes" },
+  { href: "/#nosotros", label: "Nosotros", internal: false },
+  { href: "/cursos", label: "Cursos", internal: true },
+  { href: "/cursos/level-1", label: "Curso Level 1", internal: true },
+  { href: "/cursos/avanzado-i", label: "Avanzado I", internal: true },
+  { href: "/cursos/avanzado-ii", label: "Avanzado II", internal: true },
+  { href: "/#metodo", label: "Método", internal: false },
+  { href: "/#sedes", label: "Sedes", internal: false },
 ];
 
 export default function Footer() {
