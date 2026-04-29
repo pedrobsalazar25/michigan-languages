@@ -16,11 +16,12 @@ function WhatsAppIcon({ size = 26 }: { size?: number }) {
   );
 }
 
-const PHONE = "584120000000";
-const WHATSAPP_URL = `https://wa.me/${PHONE}?text=${encodeURIComponent(
+const WHATSAPP_PHONE = "34604065849";
+const TEL_PHONE = "584249199660";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
   "Hola, quiero información sobre los cursos de Michigan Languages Center"
 )}`;
-const TEL_URL = `tel:+${PHONE}`;
+const TEL_URL = `tel:+${TEL_PHONE}`;
 
 export default function BottomNav() {
   const [active, setActive] = useState<string>("top");
