@@ -50,17 +50,19 @@ export default function Services() {
               key={i}
               className="reveal rounded-2xl p-7 bg-white/[0.30] backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:-translate-y-1.5 hover:bg-white/[0.38] transition-all duration-500"
             >
-              <img
-                src={s.icon}
-                alt=""
-                aria-hidden="true"
-                width={48}
-                height={48}
-                className="h-12 w-12 object-contain mb-5"
-                style={{ filter: "brightness(0) invert(1)" }}
-                loading="lazy"
-                decoding="async"
-              />
+              <picture className="block mb-5" style={{ filter: "brightness(0) invert(1)" }}>
+                <source srcSet={s.iconWebp} type="image/webp" />
+                <img
+                  src={s.icon}
+                  alt=""
+                  aria-hidden="true"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <h3 className="text-xl font-bold text-white">{s.title}</h3>
               <p className="mt-2 text-white/80 leading-relaxed text-sm">{s.body}</p>
             </div>
