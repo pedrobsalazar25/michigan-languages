@@ -279,7 +279,9 @@ export default function Courses() {
                     <div className="text-3xl font-extrabold">{selected.price}</div>
                   </div>
                   <a
-                    href="https://wa.me/584120000000?text=Hola,%20quiero%20matricularme%20en%20el%20curso"
+                    href={`https://wa.me/584120000000?text=${encodeURIComponent(
+                      `Hola, quiero matricularme en el "${selected.title}" (${selected.level}). ¿Podrían darme más información?`
+                    )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-coral text-white px-6 py-3 text-sm font-semibold transition-all shadow-lg"
