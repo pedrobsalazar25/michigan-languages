@@ -299,7 +299,7 @@ export default function Courses() {
                     <div className="text-3xl font-extrabold">{selected.price}</div>
                   </div>
                   <a
-                    href={`https://wa.me/584120000000?text=${encodeURIComponent(
+                    href={`https://wa.me/34604065849?text=${encodeURIComponent(
                       `Hola, quiero matricularme en el "${selected.title}" (${selected.level}). ¿Podrían darme más información?`
                     )}`}
                     target="_blank"
