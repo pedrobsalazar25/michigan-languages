@@ -87,21 +87,29 @@ export default function Courses() {
                   </span>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-border flex items-center justify-between">
+                <div className="mt-6 pt-5 border-t border-border flex items-center justify-between gap-3">
                   <div>
                     <div className="text-xs text-muted-foreground uppercase tracking-widest">
                       Inversión
                     </div>
                     <div className="text-2xl font-extrabold text-primary">{c.price}</div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(c)}
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary transition-all"
-                  >
-                    Matricularse
-                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                  <div className="flex flex-col gap-2 items-end">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(c)}
+                      className="group inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary transition-all"
+                    >
+                      Matricularse
+                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                    <Link
+                      to={`/cursos/${c.slug}`}
+                      className="text-xs font-semibold text-navy/70 dark:text-foreground/70 hover:text-primary transition-colors"
+                    >
+                      Ver detalle →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>
