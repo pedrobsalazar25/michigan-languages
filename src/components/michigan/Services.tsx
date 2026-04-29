@@ -44,15 +44,13 @@ export default function Services() {
               key={i}
               className="reveal rounded-2xl p-7 bg-white/[0.30] backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:-translate-y-1.5 hover:bg-white/[0.38] transition-all duration-500"
             >
-              <div className="flex h-16 w-16 items-center justify-center mb-5">
-                <img
-                  src={s.icon}
-                  alt=""
-                  className="h-10 w-10 object-contain"
-                  style={{ filter: "brightness(0) invert(1)" }}
-                  loading="lazy"
-                />
-              </div>
+              <img
+                src={s.icon}
+                alt=""
+                className="h-12 w-12 object-contain mb-5"
+                style={{ filter: "brightness(0) invert(1)" }}
+                loading="lazy"
+              />
               <h3 className="text-xl font-bold text-white">{s.title}</h3>
               <p className="mt-2 text-white/80 leading-relaxed text-sm">{s.body}</p>
             </div>
