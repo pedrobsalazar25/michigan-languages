@@ -73,7 +73,7 @@ function AllyCard({ a }: { a: Ally }) {
 
 export default function Allies() {
   return (
-    <section id="sedes" className="pt-24 md:pt-32 pb-32 md:pb-40 bg-gradient-to-b from-background via-background to-primary relative">
+    <section id="sedes" className="pt-24 md:pt-32 pb-32 md:pb-40 bg-gradient-to-b from-background via-background to-blush dark:to-secondary relative">
       <div className="container">
         <div className="max-w-2xl mb-14">
           <div className="reveal section-label mb-5">Sedes aliadas</div>

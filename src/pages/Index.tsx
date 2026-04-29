@@ -48,6 +48,7 @@ const Index = () => {
         <Gallery />
         <Testimonials />
         <Allies />
+        <FAQ />
         <CTA />
       </main>
       <div className="hidden lg:block">
