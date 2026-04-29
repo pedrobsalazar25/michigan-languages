@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import about from "@/assets/michigan/about.jpg";
+import about from "@/assets/michigan/vision5.jpg";
 
 const values = ["Ética", "Compromiso", "Excelencia", "Mejoramiento Continuo"];
 

@@ -1,39 +1,35 @@
-# Hero Carousel — Opción 1 (slides por audiencia)
+# Fix blurry image in "Quiénes somos"
 
-## Qué se construye
+## Diagnosis
+The current image `src/assets/michigan/about.jpg` is only **570×380 px**, but the layout renders it at up to **560 px tall** and full container width. That's why it looks pixelated/upscaled.
 
-Convertir el Hero actual en un carrusel de 4 slides segmentado por audiencia, manteniendo la estética y CTAs actuales.
+## Cheapest option (0 AI credits)
+Replace the import with an existing high-resolution asset already in the project. No generation, no upscaling — just a one-line change.
 
-## Slides
+Best candidates already in `src/assets/michigan/`:
+- `vision5.jpg` — **1024×603**, landscape, similar aspect ratio to current slot. Best fit.
+- `hero-cert.jpg` — **1376×768**, landscape, sharp.
+- `curso-michigan-1.jpg` — **1024×1024**, square, also works given the tall card.
 
-1. **Niños/adolescentes** — `hero-kids.jpg` — "Inglés desde temprano, futuro sin límites"
-2. **Adultos profesionales** — `hero-adults.jpg` — "Acelera tu carrera con inglés real"
-3. **Online** — `hero-online.jpg` — "Aprende desde donde estés, con el mismo nivel"
-4. **Certificaciones** — `hero-cert.jpg` — "Certifícate con quienes saben enseñar inglés"
+Recommendation: **`vision5.jpg`** (closest aspect ratio to the current container, no awkward cropping).
 
-Cada slide tiene su propio: imagen de fondo, eyebrow chip, título (con palabras finales en gradient coral), y descripción.
+## Change
+In `src/components/michigan/About.tsx`:
 
-## Comportamiento
+```ts
+// before
+import about from "@/assets/michigan/about.jpg";
+// after
+import about from "@/assets/michigan/vision5.jpg";
+```
 
-- **Crossfade** entre imágenes (1.2s ease-out) — más elegante que slide horizontal
-- **Autoplay 6.5s** por slide, loop infinito
-- **Pausa en hover/focus** del Hero
-- **Swipe táctil** en mobile (umbral 50px)
-- **Respeta `prefers-reduced-motion`** — sin autoplay si está activado
-- **CTAs fijos** ("Ver cursos" + "Conoce nuestro método") y **stats fijos** (30+, 5.000+, 4.7★) — solo cambia eyebrow/título/descripción
-- **Indicadores tipo barra de progreso** en la parte inferior del bloque de texto, una por slide; la activa se llena durante 6.5s con animación CSS sincronizada al autoplay; click para saltar
-- **Animación de entrada** del texto en cada cambio (`animate-fade-in` reusando keyframe existente)
+Nothing else changes — `object-cover` already handles the framing.
 
-## Archivos
+## Optional cleanup
+Delete the now-unused `src/assets/michigan/about.jpg` to keep the bundle lean.
 
-- **Editar** `src/components/michigan/Hero.tsx` — reemplazar contenido por versión con carrusel
-- **Sin nuevas dependencias**, sin cambios en assets (las 4 imágenes ya existen en `src/assets/michigan/`)
+## Alternatives (more expensive, not recommended)
+- AI upscale of `about.jpg` → costs image-generation credits and risks artifacts on faces.
+- Generate a new bespoke image → highest cost.
 
-## Detalles técnicos
-
-- Estado: `index` (slide actual), `paused` (hover/focus)
-- Las 4 imágenes se montan superpuestas con `opacity-0/100` y `transition-opacity` para crossfade suave (mejor performance que swap)
-- Overlay gradient navy (left → right más fuerte a más suave) para garantizar legibilidad del texto sobre cualquier foto
-- Keyframe `heroProgress` inline para la barra activa; `animationPlayState: paused` cuando `paused`
-- `aria-roledescription="carousel"`, botones con `role="tab"` y `aria-selected`
-- `loading="eager"` solo para la primera imagen, resto `lazy`
+Approve and I'll apply the swap.
