@@ -148,7 +148,7 @@ export default function Hero() {
           {/* Fixed CTAs */}
           <div className="mt-9 flex flex-wrap gap-4">
             <a
-              href="#cursos"
+              href="/cursos"
               className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-4 text-base font-semibold shadow-red hover:bg-primary-hover transition-all hover:-translate-y-0.5"
             >
               Ver cursos
