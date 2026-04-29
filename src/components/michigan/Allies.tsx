@@ -9,9 +9,13 @@ import {
 import a1 from "@/assets/michigan/aliado1.png";
 import a2 from "@/assets/michigan/aliado2.jpg";
 import a3 from "@/assets/michigan/aliado3.jpg";
+import a1w from "@/assets/michigan/aliado1.webp";
+import a2w from "@/assets/michigan/aliado2.webp";
+import a3w from "@/assets/michigan/aliado3.webp";
 
 type Ally = {
   logo: string;
+  logoWebp: string;
   name: string;
   address: string;
   hours: string;
