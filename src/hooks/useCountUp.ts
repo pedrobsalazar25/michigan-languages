@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 export function useCountUp(end: number, duration = 1800, decimals = 0) {
   const [value, setValue] = useState(0);
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<any>(null);
   const started = useRef(false);
 
   useEffect(() => {
