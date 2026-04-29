@@ -17,7 +17,7 @@ const services = [
 export default function Services() {
   return (
     <section className="py-24 md:py-32 bg-navy relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-navy via-navy to-background" />
+      <div className="absolute inset-0 bg-gradient-to-br from-navy via-navy to-burgundy/40" />
       <div className="absolute top-20 left-10 h-80 w-80 rounded-full bg-primary/15 blur-3xl" />
       <div className="absolute bottom-20 right-10 h-96 w-96 rounded-full bg-dusty-purple/30 blur-3xl" />
 
