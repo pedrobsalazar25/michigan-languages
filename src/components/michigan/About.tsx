@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import about from "@/assets/michigan/gallery-12.jpg";
+import aboutWebp from "@/assets/michigan/gallery-12.webp";
 
 const values = ["Ética", "Compromiso", "Excelencia", "Mejoramiento Continuo"];
 
@@ -48,12 +49,16 @@ export default function About() {
           <div className="reveal relative">
             <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-coral/30 via-light-rose/20 to-periwinkle/20 blur-2xl" />
             <div className="relative rounded-[2rem] overflow-hidden shadow-deep">
-              <img
-                src={about}
-                alt="Michigan Languages Center"
-                className="w-full h-[480px] md:h-[560px] object-cover"
-                loading="lazy"
-              />
+              <picture>
+                <source srcSet={aboutWebp} type="image/webp" />
+                <img
+                  src={about}
+                  alt="Michigan Languages Center"
+                  className="w-full h-[480px] md:h-[560px] object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent" />
             </div>
 

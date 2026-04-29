@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import logo from "@/assets/michigan/logo-menu.png";
+import logoWebp from "@/assets/michigan/logo-menu.webp";
 import { useTheme } from "@/hooks/useTheme";
 
 const links = [
@@ -42,11 +43,16 @@ export default function Header() {
               scrolled ? "" : "bg-white/95 backdrop-blur px-3 py-1.5 shadow-card"
             }`}
           >
-            <img
-              src={logo}
-              alt="Michigan Languages Center"
-              className="h-10 md:h-12 w-auto"
-            />
+            <picture>
+              <source srcSet={logoWebp} type="image/webp" />
+              <img
+                src={logo}
+                alt="Michigan Languages Center"
+                className="h-10 md:h-12 w-auto"
+                fetchPriority="high"
+                decoding="sync"
+              />
+            </picture>
           </a>
 
           <nav className="hidden lg:flex items-center gap-7">
