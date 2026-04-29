@@ -10,6 +10,7 @@ import Services from "@/components/michigan/Services";
 import Gallery from "@/components/michigan/Gallery";
 import Testimonials from "@/components/michigan/Testimonials";
 import Allies from "@/components/michigan/Allies";
+import FAQ from "@/components/michigan/FAQ";
 import CTA from "@/components/michigan/CTA";
 import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
@@ -47,6 +48,7 @@ const Index = () => {
         <Gallery />
         <Testimonials />
         <Allies />
+        <FAQ />
         <CTA />
       </main>
       <div className="hidden lg:block">
