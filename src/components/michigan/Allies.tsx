@@ -40,7 +40,7 @@ export default function Allies() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
           {allies.map((a, i) => (
             <article key={i} className="reveal glass-card p-7 flex flex-col">
-              <div className="h-24 w-24 rounded-2xl overflow-hidden bg-white shadow-card mb-5 flex items-center justify-center p-2">
+              <div className="w-full h-40 rounded-2xl bg-white shadow-card mb-5 flex items-center justify-center p-4">
                 <img src={a.logo} alt={a.name} className="max-h-full max-w-full object-contain" loading="lazy" />
               </div>
               <h3 className="text-xl font-bold text-navy dark:text-foreground leading-snug">
