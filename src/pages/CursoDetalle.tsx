@@ -94,15 +94,18 @@ const CursoDetalle = () => {
         {/* Hero */}
         <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
           <div className="absolute inset-0">
-            <img
-              src={course.img}
-              alt={`${course.title} — ${course.level}`}
-              width={1920}
-              height={1080}
-              fetchPriority="high"
-              decoding="sync"
-              className="w-full h-full object-cover"
-            />
+            <picture>
+              <source srcSet={course.imgWebp} type="image/webp" />
+              <img
+                src={course.img}
+                alt={`${course.title} — ${course.level}`}
+                width={1920}
+                height={1080}
+                fetchPriority="high"
+                decoding="sync"
+                className="w-full h-full object-cover"
+              />
+            </picture>
             <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/75 to-burgundy/70" />
           </div>
           <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-coral/30 blur-3xl" />
@@ -298,12 +301,16 @@ const CursoDetalle = () => {
                     className="group glass-card overflow-hidden flex flex-col sm:flex-row hover:-translate-y-1 transition-all"
                   >
                     <div className="relative sm:w-48 h-40 sm:h-auto shrink-0 overflow-hidden">
-                      <img
-                        src={o.img}
-                        alt={o.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        loading="lazy"
-                      />
+                      <picture>
+                        <source srcSet={o.imgWebp} type="image/webp" />
+                        <img
+                          src={o.img}
+                          alt={o.title}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
                       <span
                         className={`absolute top-3 left-3 ${o.badgeBg} text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full`}
                       >
