@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { useReveal } from "@/hooks/useReveal";
 import Header from "@/components/michigan/Header";
 import Hero from "@/components/michigan/Hero";
@@ -15,45 +15,28 @@ import CTA from "@/components/michigan/CTA";
 import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
 
+const SITE_URL = "https://michigan-bloom-landing.lovable.app";
+const TITLE =
+  "Michigan Languages Center — Cursos de inglés en Maturín | +30 años";
+const DESCRIPTION =
+  "Academia de inglés en Maturín, Venezuela con más de 30 años de experiencia. Cursos básico, intermedio y avanzado, presencial y online vía WhatsApp. Certificación reconocida nacional e internacionalmente.";
+
 const Index = () => {
   useReveal();
 
-  useEffect(() => {
-    document.title =
-      "Michigan Languages Center — Cursos de inglés en Maturín | +30 años";
-
-    const upsertMeta = (
-      selector: string,
-      attrs: Record<string, string>,
-    ) => {
-      let m = document.head.querySelector(selector) as HTMLMetaElement | null;
-      if (!m) {
-        m = document.createElement("meta");
-        document.head.appendChild(m);
-      }
-      Object.entries(attrs).forEach(([k, v]) => m!.setAttribute(k, v));
-    };
-
-    const description =
-      "Academia de inglés en Maturín, Venezuela con más de 30 años de experiencia. Cursos básico, intermedio y avanzado, presencial y online vía WhatsApp. Certificación reconocida nacional e internacionalmente.";
-
-    upsertMeta('meta[name="description"]', { name: "description", content: description });
-    upsertMeta('meta[property="og:title"]', { property: "og:title", content: document.title });
-    upsertMeta('meta[property="og:description"]', { property: "og:description", content: description });
-    upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: document.title });
-    upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description });
-
-    // Canonical
-    let canonical = document.head.querySelector(
-      'link[rel="canonical"]',
-    ) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = window.location.origin + window.location.pathname;
-  }, []);
+  return (
+    <>
+      <Helmet>
+        <html lang="es-VE" />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
+      </Helmet>
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
