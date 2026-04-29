@@ -47,9 +47,13 @@ export default function Services() {
               <img
                 src={s.icon}
                 alt=""
+                aria-hidden="true"
+                width={48}
+                height={48}
                 className="h-12 w-12 object-contain mb-5"
                 style={{ filter: "brightness(0) invert(1)" }}
                 loading="lazy"
+                decoding="async"
               />
               <h3 className="text-xl font-bold text-white">{s.title}</h3>
               <p className="mt-2 text-white/80 leading-relaxed text-sm">{s.body}</p>
