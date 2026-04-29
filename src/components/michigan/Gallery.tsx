@@ -8,7 +8,7 @@ import g7 from "@/assets/michigan/gallery-07.jpg";
 
 export default function Gallery() {
   return (
-    <section id="galeria" className="py-24 md:py-32 bg-background">
+    <section id="galeria" className="py-24 md:py-32 bg-gradient-to-b from-background via-background to-blush dark:to-secondary">
       <div className="container">
         <div className="max-w-2xl mb-14">
           <div className="reveal section-label mb-5">Galería</div>
