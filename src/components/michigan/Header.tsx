@@ -4,12 +4,12 @@ import logo from "@/assets/michigan/logo-menu.png";
 import { useTheme } from "@/hooks/useTheme";
 
 const links = [
-  { href: "#nosotros", label: "Nosotros" },
-  { href: "#cursos", label: "Cursos" },
-  { href: "#metodo", label: "Método" },
-  { href: "#galeria", label: "Galería" },
-  { href: "#sedes", label: "Sedes" },
-  { href: "#contacto", label: "Contacto" },
+  { href: "/#nosotros", label: "Nosotros" },
+  { href: "/cursos", label: "Cursos" },
+  { href: "/#metodo", label: "Método" },
+  { href: "/#galeria", label: "Galería" },
+  { href: "/#sedes", label: "Sedes" },
+  { href: "/#contacto", label: "Contacto" },
 ];
 
 export default function Header() {
@@ -76,7 +76,7 @@ export default function Header() {
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <a
-              href="#contacto"
+              href="/#contacto"
               className="hidden md:inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-semibold shadow-red hover:bg-primary-hover transition-all hover:-translate-y-0.5"
             >
               Inscríbete
@@ -107,7 +107,7 @@ export default function Header() {
                 </a>
               ))}
               <a
-                href="#contacto"
+                href="/#contacto"
                 onClick={() => setOpen(false)}
                 className="mt-2 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-semibold shadow-red"
               >

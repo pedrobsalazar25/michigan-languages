@@ -81,7 +81,7 @@ export default function BottomNav() {
 
             <li>
               <a
-                href="#cursos"
+                href="/cursos"
                 className={`${baseItem} ${active === "cursos" ? activeCls : inactive}`}
               >
                 <BookOpen size={22} strokeWidth={active === "cursos" ? 2.5 : 2} />
