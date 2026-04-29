@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { BookOpen, Users, ArrowRight, Clock, CalendarDays, GraduationCap, CheckCircle2, MessageCircle } from "lucide-react";
 import {
   Dialog,
@@ -7,115 +8,11 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import c1 from "@/assets/michigan/curso-michigan-1.jpg";
-import c2 from "@/assets/michigan/curso-michigan-3.jpg";
-import c3 from "@/assets/michigan/curso-michigan-2.jpg";
+import { courses as sharedCourses, type Course as SharedCourse } from "@/data/courses";
 
-type Course = {
-  img: string;
-  badge: string;
-  badgeBg: string;
-  title: string;
-  lessons: string;
-  mode: string;
-  price: string;
-  level: string;
-  duration: string;
-  schedules: string[];
-  requirements: string[];
-  includes: string[];
-  description: string;
-};
+type Course = SharedCourse;
 
-const courses: Course[] = [
-  {
-    img: c1,
-    badge: "Principiante",
-    badgeBg: "bg-coral",
-    title: "Curso de inglés Level 1",
-    lessons: "30 lecciones",
-    mode: "Grupal / Individual",
-    price: "$650,00",
-    level: "A1 — Principiante (MCER)",
-    duration: "30 lecciones · 4 meses aprox.",
-    schedules: [
-      "Lun, Mié y Vie · 8:00 AM – 10:00 AM",
-      "Mar y Jue · 4:00 PM – 6:30 PM",
-      "Sábados · 9:00 AM – 1:00 PM",
-    ],
-    requirements: [
-      "No requiere conocimientos previos de inglés.",
-      "Edad mínima: 14 años.",
-      "Prueba de ubicación gratuita (online o presencial).",
-    ],
-    includes: [
-      "Material didáctico digital y físico.",
-      "Acceso al laboratorio multimedia.",
-      "Certificado oficial al aprobar el nivel.",
-      "Atención personalizada de un tutor asignado.",
-    ],
-    description:
-      "Construye una base sólida en inglés: vocabulario esencial, gramática inicial y conversación cotidiana desde la primera clase.",
-  },
-  {
-    img: c2,
-    badge: "Intermedio",
-    badgeBg: "bg-navy",
-    title: "Curso de inglés Avanzado I",
-    lessons: "25 lecciones",
-    mode: "Grupal / Individual",
-    price: "$560,00",
-    level: "B1 / B2 — Intermedio (MCER)",
-    duration: "25 lecciones · 3 meses aprox.",
-    schedules: [
-      "Lun y Mié · 6:00 PM – 8:30 PM",
-      "Mar y Jue · 9:00 AM – 11:30 AM",
-      "Sábados · 2:00 PM – 6:00 PM",
-    ],
-    requirements: [
-      "Haber aprobado Level 1 o equivalente.",
-      "Aprobar la prueba de nivel B1.",
-      "Compromiso de asistencia mínima del 85%.",
-    ],
-    includes: [
-      "Talleres semanales de conversación.",
-      "Práctica con docentes nativos invitados.",
-      "Material complementario online.",
-      "Simulacros de exámenes internacionales.",
-    ],
-    description:
-      "Domina estructuras complejas, expresa ideas con fluidez y prepárate para entornos académicos y profesionales en inglés.",
-  },
-  {
-    img: c3,
-    badge: "Avanzado",
-    badgeBg: "bg-burgundy",
-    title: "Curso de inglés Avanzado II",
-    lessons: "25 lecciones",
-    mode: "Grupal / Individual",
-    price: "$560,00",
-    level: "C1 / C2 — Avanzado (MCER)",
-    duration: "25 lecciones · 3 meses aprox.",
-    schedules: [
-      "Lun y Mié · 7:00 PM – 9:30 PM",
-      "Mar y Jue · 7:00 AM – 9:30 AM",
-      "Sábados · 8:00 AM – 12:00 PM",
-    ],
-    requirements: [
-      "Haber aprobado Avanzado I o nivel B2 certificado.",
-      "Entrevista oral de admisión.",
-      "Pasión por la lectura y debate en inglés.",
-    ],
-    includes: [
-      "Preparación TOEFL, IELTS y Cambridge.",
-      "Clases magistrales con expertos.",
-      "Acceso a biblioteca digital especializada.",
-      "Certificado oficial Michigan Languages Center.",
-    ],
-    description:
-      "Alcanza un dominio cercano al nativo: comunicación profesional, escritura académica y comprensión de cualquier contexto.",
-  },
-];
+const courses: Course[] = sharedCourses;
 
 export default function Courses() {
   const STORAGE_KEY = "mlc:selected-course";
@@ -190,21 +87,29 @@ export default function Courses() {
                   </span>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-border flex items-center justify-between">
+                <div className="mt-6 pt-5 border-t border-border flex items-center justify-between gap-3">
                   <div>
                     <div className="text-xs text-muted-foreground uppercase tracking-widest">
                       Inversión
                     </div>
                     <div className="text-2xl font-extrabold text-primary">{c.price}</div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(c)}
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary transition-all"
-                  >
-                    Matricularse
-                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                  <div className="flex flex-col gap-2 items-end">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(c)}
+                      className="group inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary transition-all"
+                    >
+                      Matricularse
+                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                    <Link
+                      to={`/cursos/${c.slug}`}
+                      className="text-xs font-semibold text-navy/70 dark:text-foreground/70 hover:text-primary transition-colors"
+                    >
+                      Ver detalle →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>

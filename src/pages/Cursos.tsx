@@ -228,15 +228,23 @@ const Cursos = () => {
                     </ul>
                   </div>
 
-                  <a
-                    href={waMessage(c.title, c.level)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-6 py-3 text-sm font-semibold transition-all shadow-red hover:-translate-y-0.5"
-                  >
-                    <MessageCircle size={16} />
-                    Inscribirme por WhatsApp
-                  </a>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Link
+                      to={`/cursos/${c.slug}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-navy hover:bg-burgundy text-white px-6 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5"
+                    >
+                      Ver detalle completo
+                    </Link>
+                    <a
+                      href={waMessage(c.title, c.level)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-6 py-3 text-sm font-semibold transition-all shadow-red hover:-translate-y-0.5"
+                    >
+                      <MessageCircle size={16} />
+                      Inscribirme por WhatsApp
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
