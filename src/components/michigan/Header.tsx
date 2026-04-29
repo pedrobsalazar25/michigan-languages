@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
-import logo from "@/assets/michigan/logo.png";
-import logoWhite from "@/assets/michigan/logo-white.png";
+import logo from "@/assets/michigan/logo-menu.png";
 import { useTheme } from "@/hooks/useTheme";
 
 const links = [
@@ -37,11 +36,16 @@ export default function Header() {
             scrolled ? "glass shadow-card" : "bg-transparent"
           }`}
         >
-          <a href="#" className="flex items-center gap-2">
+          <a
+            href="#"
+            className={`flex items-center gap-2 rounded-xl transition-all ${
+              scrolled ? "" : "bg-white/95 backdrop-blur px-3 py-1.5 shadow-card"
+            }`}
+          >
             <img
-              src={scrolled || theme === "light" ? logo : logoWhite}
+              src={logo}
               alt="Michigan Languages Center"
-              className="h-9 md:h-10 w-auto"
+              className="h-10 md:h-12 w-auto"
             />
           </a>
 
