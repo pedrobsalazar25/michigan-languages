@@ -19,7 +19,7 @@ export default function CTA() {
 
           <div className="reveal mt-9 flex justify-center">
             <a
-              href="https://wa.me/584249199660"
+              href="https://wa.me/34604065849"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 rounded-full bg-white text-primary px-8 py-4 text-base md:text-lg font-bold shadow-deep hover:-translate-y-1 transition-all"
