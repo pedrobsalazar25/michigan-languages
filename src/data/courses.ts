@@ -1,10 +1,14 @@
 import c1 from "@/assets/michigan/curso-michigan-1.jpg";
 import c2 from "@/assets/michigan/curso-michigan-3.jpg";
 import c3 from "@/assets/michigan/curso-michigan-2.jpg";
+import c1w from "@/assets/michigan/curso-michigan-1.webp";
+import c2w from "@/assets/michigan/curso-michigan-3.webp";
+import c3w from "@/assets/michigan/curso-michigan-2.webp";
 
 export type Course = {
   slug: string;
   img: string;
+  imgWebp: string;
   badge: string;
   badgeBg: string;
   title: string;
