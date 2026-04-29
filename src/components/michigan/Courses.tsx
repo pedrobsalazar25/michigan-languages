@@ -57,12 +57,16 @@ export default function Courses() {
           {courses.map((c, i) => (
             <article key={i} className="reveal glass-card overflow-hidden flex flex-col">
               <div className="relative h-56 overflow-hidden">
-                <img
-                  src={c.img}
-                  alt={c.title}
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet={c.imgWebp} type="image/webp" />
+                  <img
+                    src={c.img}
+                    alt={c.title}
+                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
                 <span
                   className={`absolute top-4 left-4 ${c.badgeBg} text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg`}
@@ -122,7 +126,10 @@ export default function Courses() {
           {selected && (
             <>
               <div className="relative h-48 md:h-56 overflow-hidden">
-                <img src={selected.img} alt={selected.title} className="w-full h-full object-cover" />
+                <picture>
+                  <source srcSet={selected.imgWebp} type="image/webp" />
+                  <img src={selected.img} alt={selected.title} className="w-full h-full object-cover" />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
                   <span className={`${selected.badgeBg} text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full inline-block mb-3`}>

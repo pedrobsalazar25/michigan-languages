@@ -1,6 +1,7 @@
 import { Instagram, Youtube, MapPin, Phone, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import logoWhite from "@/assets/michigan/logo-white.png";
+import logoWhiteWebp from "@/assets/michigan/logo-white.webp";
 
 const navLinks = [
   { href: "/#nosotros", label: "Nosotros", internal: false },
@@ -21,7 +22,10 @@ export default function Footer() {
       <div className="container relative pt-20 pb-10">
         <div className="grid md:grid-cols-3 gap-12">
           <div>
-            <img src={logoWhite} alt="Michigan Languages Center" className="h-12 w-auto mb-5" />
+            <picture>
+              <source srcSet={logoWhiteWebp} type="image/webp" />
+              <img src={logoWhite} alt="Michigan Languages Center" className="h-12 w-auto mb-5" loading="lazy" decoding="async" />
+            </picture>
             <p className="text-white/70 leading-relaxed text-sm max-w-sm">
               Somos la institución líder en enseñanza del idioma inglés en Monagas. Más
               de 30 años formando profesionales con excelencia.

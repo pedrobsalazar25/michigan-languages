@@ -124,12 +124,16 @@ const Cursos = () => {
                 {/* Image */}
                 <div className="lg:col-span-2">
                   <div className="relative rounded-3xl overflow-hidden shadow-card aspect-[4/3]">
-                    <img
-                      src={c.img}
-                      alt={c.title}
-                      className="w-full h-full object-cover"
-                      loading={idx === 0 ? "eager" : "lazy"}
-                    />
+                    <picture>
+                      <source srcSet={c.imgWebp} type="image/webp" />
+                      <img
+                        src={c.img}
+                        alt={c.title}
+                        className="w-full h-full object-cover"
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                    </picture>
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/70 to-transparent" />
                     <span
                       className={`absolute top-4 left-4 ${c.badgeBg} text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg`}

@@ -9,9 +9,13 @@ import {
 import a1 from "@/assets/michigan/aliado1.png";
 import a2 from "@/assets/michigan/aliado2.jpg";
 import a3 from "@/assets/michigan/aliado3.jpg";
+import a1w from "@/assets/michigan/aliado1.webp";
+import a2w from "@/assets/michigan/aliado2.webp";
+import a3w from "@/assets/michigan/aliado3.webp";
 
 type Ally = {
   logo: string;
+  logoWebp: string;
   name: string;
   address: string;
   hours: string;
@@ -21,18 +25,21 @@ type Ally = {
 const allies: Ally[] = [
   {
     logo: a1,
+    logoWebp: a1w,
     name: "Colegio Privado Martha Vecchio",
     address: "Avenida Guzmán Blanco, N 52, Caripe, Estado Monagas, Venezuela",
     hours: "Lun — Vie: 8:00 a.m. – 11:30 a.m. / 2:00 p.m. – 4:30 p.m.",
   },
   {
     logo: a2,
+    logoWebp: a2w,
     name: "Escuela Los Kariñas",
     address: "San Miguel Hotel, Golf & Club, Km. 1 Vía la Toscana, Estado Monagas, Venezuela",
     hours: "Lun — Vie: 8:00 a.m. – 11:30 a.m. / 2:00 p.m. – 4:30 p.m.",
   },
   {
     logo: a3,
+    logoWebp: a3w,
     name: "Michigan Languages Academy C. A.",
     address:
       "Avenida Rómulo Gallegos, Sector Plaza Kuo, Edif. Carolina, Piso 1, Local 1 — Valle de la Pascua, Guárico",
@@ -45,7 +52,10 @@ function AllyCard({ a }: { a: Ally }) {
   return (
     <article className="reveal glass-card p-6 md:p-7 flex flex-col h-full">
       <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white shadow-card mb-6">
-        <img src={a.logo} alt={a.name} className="w-full h-full object-cover" loading="lazy" />
+        <picture>
+          <source srcSet={a.logoWebp} type="image/webp" />
+          <img src={a.logo} alt={a.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <h3 className="text-xl font-bold text-navy dark:text-foreground leading-snug">
         {a.name}

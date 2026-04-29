@@ -1,10 +1,14 @@
 import c1 from "@/assets/michigan/curso-michigan-1.jpg";
 import c2 from "@/assets/michigan/curso-michigan-3.jpg";
 import c3 from "@/assets/michigan/curso-michigan-2.jpg";
+import c1w from "@/assets/michigan/curso-michigan-1.webp";
+import c2w from "@/assets/michigan/curso-michigan-3.webp";
+import c3w from "@/assets/michigan/curso-michigan-2.webp";
 
 export type Course = {
   slug: string;
   img: string;
+  imgWebp: string;
   badge: string;
   badgeBg: string;
   title: string;
@@ -24,6 +28,7 @@ export const courses: Course[] = [
   {
     slug: "level-1",
     img: c1,
+    imgWebp: c1w,
     badge: "Principiante",
     badgeBg: "bg-coral",
     title: "Curso de inglés Level 1",
@@ -59,6 +64,7 @@ export const courses: Course[] = [
   {
     slug: "avanzado-i",
     img: c2,
+    imgWebp: c2w,
     badge: "Intermedio",
     badgeBg: "bg-navy",
     title: "Curso de inglés Avanzado I",
@@ -94,6 +100,7 @@ export const courses: Course[] = [
   {
     slug: "avanzado-ii",
     img: c3,
+    imgWebp: c3w,
     badge: "Avanzado",
     badgeBg: "bg-burgundy",
     title: "Curso de inglés Avanzado II",

@@ -4,9 +4,14 @@ import heroKids from "@/assets/michigan/hero-kids.jpg";
 import heroAdults from "@/assets/michigan/hero-adults.jpg";
 import heroOnline from "@/assets/michigan/hero-online.jpg";
 import heroCert from "@/assets/michigan/hero-cert.jpg";
+import heroKidsW from "@/assets/michigan/hero-kids.webp";
+import heroAdultsW from "@/assets/michigan/hero-adults.webp";
+import heroOnlineW from "@/assets/michigan/hero-online.webp";
+import heroCertW from "@/assets/michigan/hero-cert.webp";
 
 type Slide = {
   image: string;
+  imageWebp: string;
   eyebrow: string;
   titleStart: string;
   titleAccent: string;
@@ -18,6 +23,7 @@ type Slide = {
 const slides: Slide[] = [
   {
     image: heroKids,
+    imageWebp: heroKidsW,
     eyebrow: "Inglés para niños y adolescentes",
     titleStart: "Inglés desde temprano,",
     titleAccent: "futuro sin límites",
@@ -28,6 +34,7 @@ const slides: Slide[] = [
   },
   {
     image: heroAdults,
+    imageWebp: heroAdultsW,
     eyebrow: "Adultos y profesionales",
     titleStart: "Acelera tu carrera",
     titleAccent: "con inglés real",
@@ -38,6 +45,7 @@ const slides: Slide[] = [
   },
   {
     image: heroOnline,
+    imageWebp: heroOnlineW,
     eyebrow: "Clases en vivo, 100% online",
     titleStart: "Aprende desde donde estés,",
     titleAccent: "con el mismo nivel",
@@ -48,6 +56,7 @@ const slides: Slide[] = [
   },
   {
     image: heroCert,
+    imageWebp: heroCertW,
     eyebrow: "TOEFL · IELTS · Cambridge",
     titleStart: "Certifícate con quienes",
     titleAccent: "saben enseñar inglés",
@@ -103,20 +112,22 @@ export default function Hero() {
       {/* Slides background */}
       <div className="absolute inset-0">
         {slides.map((s, i) => (
-          <img
-            key={s.image}
-            src={s.image}
-            alt={i === index ? `${s.eyebrow} — Michigan Languages Center, Maturín` : ""}
-            aria-hidden={i !== index}
-            width={1920}
-            height={1080}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-            loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : "auto"}
-            decoding={i === 0 ? "sync" : "async"}
-          />
+          <picture key={s.image}>
+            <source srcSet={s.imageWebp} type="image/webp" />
+            <img
+              src={s.image}
+              alt={i === index ? `${s.eyebrow} — Michigan Languages Center, Maturín` : ""}
+              aria-hidden={i !== index}
+              width={1920}
+              height={1080}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
+                i === index ? "opacity-100" : "opacity-0"
+              }`}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              decoding={i === 0 ? "sync" : "async"}
+            />
+          </picture>
         ))}
       </div>
 
