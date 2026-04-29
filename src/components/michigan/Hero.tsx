@@ -23,6 +23,7 @@ type Slide = {
 const slides: Slide[] = [
   {
     image: heroKids,
+    imageWebp: heroKidsW,
     eyebrow: "Inglés para niños y adolescentes",
     titleStart: "Inglés desde temprano,",
     titleAccent: "futuro sin límites",
@@ -33,6 +34,7 @@ const slides: Slide[] = [
   },
   {
     image: heroAdults,
+    imageWebp: heroAdultsW,
     eyebrow: "Adultos y profesionales",
     titleStart: "Acelera tu carrera",
     titleAccent: "con inglés real",
@@ -43,6 +45,7 @@ const slides: Slide[] = [
   },
   {
     image: heroOnline,
+    imageWebp: heroOnlineW,
     eyebrow: "Clases en vivo, 100% online",
     titleStart: "Aprende desde donde estés,",
     titleAccent: "con el mismo nivel",
@@ -53,6 +56,7 @@ const slides: Slide[] = [
   },
   {
     image: heroCert,
+    imageWebp: heroCertW,
     eyebrow: "TOEFL · IELTS · Cambridge",
     titleStart: "Certifícate con quienes",
     titleAccent: "saben enseñar inglés",
