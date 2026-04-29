@@ -118,7 +118,27 @@ const courses: Course[] = [
 ];
 
 export default function Courses() {
-  const [selected, setSelected] = useState<Course | null>(null);
+  const STORAGE_KEY = "mlc:selected-course";
+  const [selected, setSelected] = useState<Course | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const title = JSON.parse(raw) as string;
+      return courses.find((c) => c.title === title) ?? null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      if (selected) localStorage.setItem(STORAGE_KEY, JSON.stringify(selected.title));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+  }, [selected]);
 
   return (
     <section id="cursos" className="py-24 md:py-32 bg-blush dark:bg-secondary relative overflow-hidden">
