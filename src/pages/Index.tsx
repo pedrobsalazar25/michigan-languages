@@ -1,16 +1,56 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useEffect } from "react";
+import { useReveal } from "@/hooks/useReveal";
+import Header from "@/components/michigan/Header";
+import Hero from "@/components/michigan/Hero";
+import Stats from "@/components/michigan/Stats";
+import About from "@/components/michigan/About";
+import Courses from "@/components/michigan/Courses";
+import Method from "@/components/michigan/Method";
+import Services from "@/components/michigan/Services";
+import Gallery from "@/components/michigan/Gallery";
+import Testimonials from "@/components/michigan/Testimonials";
+import Allies from "@/components/michigan/Allies";
+import CTA from "@/components/michigan/CTA";
+import Footer from "@/components/michigan/Footer";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  useReveal();
+
+  useEffect(() => {
+    document.title = "Michigan Languages Center — Academia de inglés en Maturín, Venezuela";
+    const setMeta = (name: string, content: string) => {
+      let m = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
+      if (!m) {
+        m = document.createElement("meta");
+        m.name = name;
+        document.head.appendChild(m);
+      }
+      m.content = content;
+    };
+    setMeta(
+      "description",
+      "Academia de inglés con más de 30 años de experiencia en Maturín, Venezuela. Cursos básico, intermedio y avanzado, presencial y online."
+    );
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="min-h-screen bg-background overflow-x-hidden">
+      <Header />
+      <main>
+        <Hero />
+        <Stats />
+        <About />
+        <Courses />
+        <Method />
+        <Services />
+        <Gallery />
+        <Testimonials />
+        <Allies />
+        <CTA />
+      </main>
+      <Footer />
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
