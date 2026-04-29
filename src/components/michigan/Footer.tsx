@@ -55,12 +55,21 @@ export default function Footer() {
             <ul className="space-y-3">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="text-white/80 hover:text-white hover:translate-x-1 inline-block transition-all"
-                  >
-                    {l.label}
-                  </a>
+                  {l.internal ? (
+                    <Link
+                      to={l.href}
+                      className="text-white/80 hover:text-white hover:translate-x-1 inline-block transition-all"
+                    >
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={l.href}
+                      className="text-white/80 hover:text-white hover:translate-x-1 inline-block transition-all"
+                    >
+                      {l.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
