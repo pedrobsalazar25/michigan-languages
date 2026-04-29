@@ -1,9 +1,24 @@
 import { MapPin, Clock, Phone } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import a1 from "@/assets/michigan/aliado1.png";
 import a2 from "@/assets/michigan/aliado2.jpg";
 import a3 from "@/assets/michigan/aliado3.jpg";
 
-const allies = [
+type Ally = {
+  logo: string;
+  name: string;
+  address: string;
+  hours: string;
+  phone?: string;
+};
+
+const allies: Ally[] = [
   {
     logo: a1,
     name: "Colegio Privado Martha Vecchio",
@@ -26,6 +41,36 @@ const allies = [
   },
 ];
 
+function AllyCard({ a }: { a: Ally }) {
+  return (
+    <article className="reveal glass-card p-6 md:p-7 flex flex-col h-full">
+      <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white shadow-card mb-6">
+        <img src={a.logo} alt={a.name} className="w-full h-full object-cover" loading="lazy" />
+      </div>
+      <h3 className="text-xl font-bold text-navy dark:text-foreground leading-snug">
+        {a.name}
+      </h3>
+
+      <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+        <li className="flex gap-3">
+          <MapPin size={18} className="text-primary shrink-0 mt-0.5" />
+          <span>{a.address}</span>
+        </li>
+        <li className="flex gap-3">
+          <Clock size={18} className="text-dusty-purple shrink-0 mt-0.5" />
+          <span>{a.hours}</span>
+        </li>
+        {a.phone && (
+          <li className="flex gap-3">
+            <Phone size={18} className="text-burgundy shrink-0 mt-0.5" />
+            <span>{a.phone}</span>
+          </li>
+        )}
+      </ul>
+    </article>
+  );
+}
+
 export default function Allies() {
   return (
     <section id="sedes" className="py-24 md:py-32 bg-background">
@@ -37,34 +82,28 @@ export default function Allies() {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {/* Desktop: grid */}
+        <div className="hidden lg:grid lg:grid-cols-3 gap-7">
           {allies.map((a, i) => (
-            <article key={i} className="reveal glass-card p-6 md:p-7 flex flex-col">
-              <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white shadow-card mb-6">
-                <img src={a.logo} alt={a.name} className="w-full h-full object-cover" loading="lazy" />
-              </div>
-              <h3 className="text-xl font-bold text-navy dark:text-foreground leading-snug">
-                {a.name}
-              </h3>
-
-              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
-                <li className="flex gap-3">
-                  <MapPin size={18} className="text-primary shrink-0 mt-0.5" />
-                  <span>{a.address}</span>
-                </li>
-                <li className="flex gap-3">
-                  <Clock size={18} className="text-dusty-purple shrink-0 mt-0.5" />
-                  <span>{a.hours}</span>
-                </li>
-                {a.phone && (
-                  <li className="flex gap-3">
-                    <Phone size={18} className="text-burgundy shrink-0 mt-0.5" />
-                    <span>{a.phone}</span>
-                  </li>
-                )}
-              </ul>
-            </article>
+            <AllyCard key={i} a={a} />
           ))}
+        </div>
+
+        {/* Tablet & mobile: carousel */}
+        <div className="lg:hidden">
+          <Carousel opts={{ align: "start", loop: true }} className="w-full">
+            <CarouselContent className="-ml-4">
+              {allies.map((a, i) => (
+                <CarouselItem key={i} className="pl-4 basis-full sm:basis-1/2">
+                  <AllyCard a={a} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="flex justify-end gap-2 mt-6">
+              <CarouselPrevious className="static translate-y-0" />
+              <CarouselNext className="static translate-y-0" />
+            </div>
+          </Carousel>
         </div>
       </div>
     </section>
