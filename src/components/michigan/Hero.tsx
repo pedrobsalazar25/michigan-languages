@@ -112,20 +112,22 @@ export default function Hero() {
       {/* Slides background */}
       <div className="absolute inset-0">
         {slides.map((s, i) => (
-          <img
-            key={s.image}
-            src={s.image}
-            alt={i === index ? `${s.eyebrow} — Michigan Languages Center, Maturín` : ""}
-            aria-hidden={i !== index}
-            width={1920}
-            height={1080}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-            loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : "auto"}
-            decoding={i === 0 ? "sync" : "async"}
-          />
+          <picture key={s.image}>
+            <source srcSet={s.imageWebp} type="image/webp" />
+            <img
+              src={s.image}
+              alt={i === index ? `${s.eyebrow} — Michigan Languages Center, Maturín` : ""}
+              aria-hidden={i !== index}
+              width={1920}
+              height={1080}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
+                i === index ? "opacity-100" : "opacity-0"
+              }`}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              decoding={i === 0 ? "sync" : "async"}
+            />
+          </picture>
         ))}
       </div>
 
