@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BookOpen, Users, ArrowRight, Clock, CalendarDays, GraduationCap, CheckCircle2, MessageCircle } from "lucide-react";
 import {
   Dialog,
