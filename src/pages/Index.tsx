@@ -38,27 +38,27 @@ const Index = () => {
         <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
 
-  return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
-      <Header />
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Courses />
-        <Method />
-        <Services />
-        <Gallery />
-        <Testimonials />
-        <Allies />
-        <FAQ />
-        <CTA />
-      </main>
-      <div className="hidden lg:block">
-        <Footer />
+      <div className="min-h-screen bg-background overflow-x-hidden">
+        <Header />
+        <main>
+          <Hero />
+          <Stats />
+          <About />
+          <Courses />
+          <Method />
+          <Services />
+          <Gallery />
+          <Testimonials />
+          <Allies />
+          <FAQ />
+          <CTA />
+        </main>
+        <div className="hidden lg:block">
+          <Footer />
+        </div>
+        <BottomNav />
       </div>
-      <BottomNav />
-    </div>
+    </>
   );
 };
 
