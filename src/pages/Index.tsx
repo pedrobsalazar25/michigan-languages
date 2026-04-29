@@ -12,6 +12,7 @@ import Testimonials from "@/components/michigan/Testimonials";
 import Allies from "@/components/michigan/Allies";
 import CTA from "@/components/michigan/CTA";
 import Footer from "@/components/michigan/Footer";
+import BottomNav from "@/components/michigan/BottomNav";
 
 const Index = () => {
   useReveal();
@@ -48,7 +49,10 @@ const Index = () => {
         <Allies />
         <CTA />
       </main>
-      <Footer />
+      <div className="hidden lg:block">
+        <Footer />
+      </div>
+      <BottomNav />
     </div>
   );
 };
