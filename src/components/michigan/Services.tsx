@@ -40,18 +40,21 @@ export default function Services() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s, i) => (
-            <div key={i} className="reveal glass-dark rounded-2xl p-7 hover:-translate-y-1.5 transition-all duration-500">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 border border-white/15 mb-5">
+            <div
+              key={i}
+              className="reveal rounded-2xl p-7 bg-white/[0.30] backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:-translate-y-1.5 hover:bg-white/[0.38] transition-all duration-500"
+            >
+              <div className="flex h-16 w-16 items-center justify-center mb-5">
                 <img
                   src={s.icon}
                   alt=""
-                  className="h-9 w-9 object-contain"
+                  className="h-10 w-10 object-contain"
                   style={{ filter: "brightness(0) invert(1)" }}
                   loading="lazy"
                 />
               </div>
               <h3 className="text-xl font-bold text-white">{s.title}</h3>
-              <p className="mt-2 text-white/70 leading-relaxed text-sm">{s.body}</p>
+              <p className="mt-2 text-white/80 leading-relaxed text-sm">{s.body}</p>
             </div>
           ))}
         </div>
