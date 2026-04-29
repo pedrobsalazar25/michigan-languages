@@ -1,17 +1,114 @@
-import headerBg from "@/assets/michigan/header-bg.png";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Star } from "lucide-react";
+import heroKids from "@/assets/michigan/hero-kids.jpg";
+import heroAdults from "@/assets/michigan/hero-adults.jpg";
+import heroOnline from "@/assets/michigan/hero-online.jpg";
+import heroCert from "@/assets/michigan/hero-cert.jpg";
+
+type Slide = {
+  image: string;
+  eyebrow: string;
+  titleStart: string;
+  titleAccent: string;
+  description: string;
+};
+
+const slides: Slide[] = [
+  {
+    image: heroKids,
+    eyebrow: "Inglés para niños y adolescentes",
+    titleStart: "Inglés desde temprano,",
+    titleAccent: "futuro sin límites",
+    description:
+      "Programas diseñados para que niños y jóvenes aprendan jugando, ganen confianza y construyan una base sólida para toda la vida.",
+  },
+  {
+    image: heroAdults,
+    eyebrow: "Adultos y profesionales",
+    titleStart: "Acelera tu carrera",
+    titleAccent: "con inglés real",
+    description:
+      "Cursos prácticos enfocados en negocios, viajes y comunicación profesional. Aprende lo que de verdad vas a usar.",
+  },
+  {
+    image: heroOnline,
+    eyebrow: "Clases en vivo, 100% online",
+    titleStart: "Aprende desde donde estés,",
+    titleAccent: "con el mismo nivel",
+    description:
+      "Mismo profesor, mismo método, misma calidad — ahora desde tu casa, tu trabajo o cualquier lugar del mundo.",
+  },
+  {
+    image: heroCert,
+    eyebrow: "TOEFL · IELTS · Cambridge",
+    titleStart: "Certifícate con quienes",
+    titleAccent: "saben enseñar inglés",
+    description:
+      "Preparación intensiva y personalizada para los exámenes internacionales que abren puertas a universidades y trabajos en el exterior.",
+  },
+];
+
+const AUTOPLAY_MS = 6500;
 
 export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || paused) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % slides.length);
+    }, AUTOPLAY_MS);
+    return () => window.clearInterval(id);
+  }, [paused, index]);
+
+  const goTo = (i: number) => setIndex((i + slides.length) % slides.length);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 50) goTo(index + (dx < 0 ? 1 : -1));
+    touchStartX.current = null;
+  };
+
+  const current = slides[index];
+
   return (
-    <section className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-20">
-      <img
-        src={headerBg}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-      />
-      <div className="absolute inset-0 bg-gradient-hero" />
-      <div className="absolute inset-0 bg-navy/30" />
+    <section
+      className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-20"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      aria-roledescription="carousel"
+      aria-label="Audiencias Michigan Languages Center"
+    >
+      {/* Slides background */}
+      <div className="absolute inset-0">
+        {slides.map((s, i) => (
+          <img
+            key={s.image}
+            src={s.image}
+            alt=""
+            aria-hidden={i !== index}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
+              i === index ? "opacity-100" : "opacity-0"
+            }`}
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        ))}
+      </div>
+
+      {/* Overlays */}
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/65 to-navy/30" />
+      <div className="absolute inset-0 bg-navy/25" />
 
       {/* decorative blobs */}
       <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-coral/20 blur-3xl" />
@@ -19,24 +116,27 @@ export default function Hero() {
 
       <div className="container relative z-10">
         <div className="max-w-3xl">
-          <div className="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-white text-xs md:text-sm font-medium mb-6">
-            <span className="h-2 w-2 rounded-full bg-coral animate-pulse" />
-            Más de 30 años formando estudiantes
+          {/* Slide content (changes) */}
+          <div key={index} className="animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-white text-xs md:text-sm font-medium mb-6">
+              <span className="h-2 w-2 rounded-full bg-coral animate-pulse" />
+              {current.eyebrow}
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.05] tracking-tight">
+              {current.titleStart}{" "}
+              <span className="bg-gradient-to-r from-coral via-light-rose to-white bg-clip-text text-transparent">
+                {current.titleAccent}
+              </span>
+            </h1>
+
+            <p className="mt-6 text-lg md:text-xl text-white/85 max-w-2xl leading-relaxed">
+              {current.description}
+            </p>
           </div>
 
-          <h1 className="reveal text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.05] tracking-tight">
-            Domina el inglés y abre las{" "}
-            <span className="bg-gradient-to-r from-coral via-light-rose to-white bg-clip-text text-transparent">
-              puertas de tu futuro
-            </span>
-          </h1>
-
-          <p className="reveal mt-6 text-lg md:text-xl text-white/85 max-w-2xl leading-relaxed">
-            En Michigan Languages Center enseñamos inglés con método, compromiso y
-            más de tres décadas de experiencia en Maturín, Venezuela.
-          </p>
-
-          <div className="reveal mt-9 flex flex-wrap gap-4">
+          {/* Fixed CTAs */}
+          <div className="mt-9 flex flex-wrap gap-4">
             <a
               href="#cursos"
               className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-4 text-base font-semibold shadow-red hover:bg-primary-hover transition-all hover:-translate-y-0.5"
@@ -53,7 +153,7 @@ export default function Hero() {
           </div>
 
           {/* glass stat strip */}
-          <div className="reveal mt-10 inline-flex flex-wrap items-stretch gap-0 glass-dark rounded-2xl overflow-hidden">
+          <div className="mt-10 inline-flex flex-wrap items-stretch gap-0 glass-dark rounded-2xl overflow-hidden">
             <Stat label="Años" value="30+" />
             <Divider />
             <Stat label="Estudiantes" value="5.000+" />
@@ -67,11 +167,50 @@ export default function Hero() {
               }
             />
           </div>
+
+          {/* Progress bars */}
+          <div
+            className="mt-10 flex items-center gap-3"
+            role="tablist"
+            aria-label="Seleccionar diapositiva"
+          >
+            {slides.map((s, i) => (
+              <button
+                key={i}
+                role="tab"
+                aria-selected={i === index}
+                aria-label={`Ir a: ${s.eyebrow}`}
+                onClick={() => goTo(i)}
+                className="relative h-1 flex-1 max-w-[64px] rounded-full bg-white/25 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+              >
+                <span
+                  key={`${i}-${index}`}
+                  className={`absolute inset-y-0 left-0 bg-white rounded-full ${
+                    i === index
+                      ? "animate-[heroProgress_6500ms_linear_forwards]"
+                      : i < index
+                      ? "w-full"
+                      : "w-0"
+                  }`}
+                  style={{
+                    animationPlayState: paused && i === index ? "paused" : "running",
+                  }}
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* curve bottom */}
-      <div className="absolute bottom-0 inset-x-0 h-16 bg-background [clip-path:ellipse(75%_100%_at_50%_100%)]" />
+      <div className="absolute bottom-0 inset-x-0 h-16 bg-background [clip-path:ellipse(75%_100%_at_50%_100%)] z-10" />
+
+      <style>{`
+        @keyframes heroProgress {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+      `}</style>
     </section>
   );
 }

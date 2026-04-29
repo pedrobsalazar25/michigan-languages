@@ -1,50 +1,39 @@
-# Bottom Nav Bar para Mobile y Tablet
+# Hero Carousel — Opción 1 (slides por audiencia)
 
 ## Qué se construye
 
-Un nuevo componente `BottomNav` fijo en la parte inferior, visible solo en mobile y tablet (`< lg`), que reemplaza al footer en esos breakpoints. Diseño glassmorphism consistente con el resto del sitio.
+Convertir el Hero actual en un carrusel de 4 slides segmentado por audiencia, manteniendo la estética y CTAs actuales.
 
-## Items (Opción A)
+## Slides
 
-```text
-┌─────────────────────────────────────────────┐
-│  Inicio   Cursos    [WA]    Sedes   Llamar  │
-│   Home   BookOpen   ●●●     MapPin  Phone   │
-└─────────────────────────────────────────────┘
-```
+1. **Niños/adolescentes** — `hero-kids.jpg` — "Inglés desde temprano, futuro sin límites"
+2. **Adultos profesionales** — `hero-adults.jpg` — "Acelera tu carrera con inglés real"
+3. **Online** — `hero-online.jpg` — "Aprende desde donde estés, con el mismo nivel"
+4. **Certificaciones** — `hero-cert.jpg` — "Certifícate con quienes saben enseñar inglés"
 
-1. **Inicio** — vuelve al top con scroll suave
-2. **Cursos** — scroll a `#cursos`
-3. **WhatsApp** — botón circular central elevado (FAB), color rojo brand, con punto verde animado (en línea), abre `wa.me` con mensaje pre-llenado
-4. **Sedes** — scroll a `#sedes`
-5. **Llamar** — `tel:+58...` directo
+Cada slide tiene su propio: imagen de fondo, eyebrow chip, título (con palabras finales en gradient coral), y descripción.
 
 ## Comportamiento
 
-- Visible solo en `< lg` (mobile + tablet). En desktop se mantiene el header + footer actual.
-- Footer (`<Footer />`) se oculta en `< lg` con `hidden lg:block`.
-- **Scroll-spy**: el item activo se resalta en color primary cuando su sección está visible.
-- **Safe-area**: respeta `env(safe-area-inset-bottom)` para iPhones con home indicator.
-- **Spacer**: se añade un espacio equivalente a la altura del nav para que el último contenido no quede tapado.
-- WhatsApp se abre en pestaña nueva (`target="_blank"`).
+- **Crossfade** entre imágenes (1.2s ease-out) — más elegante que slide horizontal
+- **Autoplay 6.5s** por slide, loop infinito
+- **Pausa en hover/focus** del Hero
+- **Swipe táctil** en mobile (umbral 50px)
+- **Respeta `prefers-reduced-motion`** — sin autoplay si está activado
+- **CTAs fijos** ("Ver cursos" + "Conoce nuestro método") y **stats fijos** (30+, 5.000+, 4.7★) — solo cambia eyebrow/título/descripción
+- **Indicadores tipo barra de progreso** en la parte inferior del bloque de texto, una por slide; la activa se llena durante 6.5s con animación CSS sincronizada al autoplay; click para saltar
+- **Animación de entrada** del texto en cada cambio (`animate-fade-in` reusando keyframe existente)
 
-## Estética
+## Archivos
 
-- Tarjeta flotante con margen (`mx-3 mb-3`), bordes redondeados `rounded-2xl`
-- Fondo `bg-white/80` + `backdrop-blur-xl` + borde sutil
-- Sombra navy difusa
-- Botón WhatsApp: 64x64px, elevado `-mt-7`, fondo primary, sombra roja, badge verde con `animate-ping`
-- Iconos lucide-react (Home, BookOpen, MessageCircle, MapPin, Phone)
-- Labels micro-tipografía (10px, semibold, tracking-wide)
-- Modo dark soportado
-
-## Archivos a tocar
-
-- **Crear** `src/components/michigan/BottomNav.tsx` — el componente
-- **Editar** `src/pages/Index.tsx` — montar `<BottomNav />` y envolver `<Footer />` con `<div className="hidden lg:block">`
+- **Editar** `src/components/michigan/Hero.tsx` — reemplazar contenido por versión con carrusel
+- **Sin nuevas dependencias**, sin cambios en assets (las 4 imágenes ya existen en `src/assets/michigan/`)
 
 ## Detalles técnicos
 
-- Scroll-spy: `useEffect` con listener de scroll pasivo, calcula sección activa según `offsetTop` vs `scrollY + windowHeight/3`
-- Teléfono y mensaje WhatsApp parametrizados como constantes al inicio del archivo (fácil de cambiar)
-- Sin dependencias nuevas
+- Estado: `index` (slide actual), `paused` (hover/focus)
+- Las 4 imágenes se montan superpuestas con `opacity-0/100` y `transition-opacity` para crossfade suave (mejor performance que swap)
+- Overlay gradient navy (left → right más fuerte a más suave) para garantizar legibilidad del texto sobre cualquier foto
+- Keyframe `heroProgress` inline para la barra activa; `animationPlayState: paused` cuando `paused`
+- `aria-roledescription="carousel"`, botones con `role="tab"` y `aria-selected`
+- `loading="eager"` solo para la primera imagen, resto `lazy`
