@@ -19,20 +19,40 @@ const Index = () => {
   useReveal();
 
   useEffect(() => {
-    document.title = "Michigan Languages Center — Academia de inglés en Maturín, Venezuela";
-    const setMeta = (name: string, content: string) => {
-      let m = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
+    document.title =
+      "Michigan Languages Center — Cursos de inglés en Maturín | +30 años";
+
+    const upsertMeta = (
+      selector: string,
+      attrs: Record<string, string>,
+    ) => {
+      let m = document.head.querySelector(selector) as HTMLMetaElement | null;
       if (!m) {
         m = document.createElement("meta");
-        m.name = name;
         document.head.appendChild(m);
       }
-      m.content = content;
+      Object.entries(attrs).forEach(([k, v]) => m!.setAttribute(k, v));
     };
-    setMeta(
-      "description",
-      "Academia de inglés con más de 30 años de experiencia en Maturín, Venezuela. Cursos básico, intermedio y avanzado, presencial y online."
-    );
+
+    const description =
+      "Academia de inglés en Maturín, Venezuela con más de 30 años de experiencia. Cursos básico, intermedio y avanzado, presencial y online vía WhatsApp. Certificación reconocida nacional e internacionalmente.";
+
+    upsertMeta('meta[name="description"]', { name: "description", content: description });
+    upsertMeta('meta[property="og:title"]', { property: "og:title", content: document.title });
+    upsertMeta('meta[property="og:description"]', { property: "og:description", content: description });
+    upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: document.title });
+    upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description });
+
+    // Canonical
+    let canonical = document.head.querySelector(
+      'link[rel="canonical"]',
+    ) as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = window.location.origin + window.location.pathname;
   }, []);
 
   return (
