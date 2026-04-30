@@ -1,64 +1,74 @@
-## Mobile performance optimization plan
+# Mobile performance — round 3
 
-Goal: improve mobile LCP, TBT, and total bytes downloaded on first paint without changing the design.
+Targeting the three findings from your PageSpeed report:
 
-### 1. Hero — fix LCP and reduce initial image bytes
+1. **Render-blocking 620 ms** → almost entirely the Google Fonts stylesheet in `src/index.css`.
+2. **LCP request discovery / network dependency tree** → currently the hero `<img>` only mounts after React hydrates; the build-time `<link rel="preload">` helps, but we can do better by also rendering the hero `<img>` directly in `index.html` shell *or* (simpler) ensuring the preload uses `imagesrcset`/correct attributes and removing `react-helmet`'s late-injected duplicate preload.
+3. **Image delivery 140 KiB** → likely the header logo + a couple of oversized gallery/about WebPs being served at full width on a 390 px viewport.
 
-`Hero.tsx` currently renders all 4 slide `<img>` tags at mount, so mobile downloads ~350 KB of WebP up front (only 1 is visible). Plus all 4 JPG fallbacks are imported.
+Cache lifetimes (634 KiB) are set by Lovable's static hosting headers and aren't something we can change from the codebase — noted, not actionable here.
 
-Changes:
-- Render only the **active slide** (and optionally pre-mount the next one) instead of all four. Other slides mount lazily after first interaction or after the autoplay timer reaches them.
-- Add `<link rel="preload" as="image" type="image/webp" href={heroKidsW} fetchpriority="high">` injected via `Helmet` for the first slide so it starts downloading before React boots.
-- Drop the `.jpg` imports from the bundle — keep WebP only (every modern mobile browser supports WebP; the few legacy fallbacks aren't worth the duplicate asset graph). Use a tiny inline 1px placeholder as `<img src>`.
-- Replace 2 large blurred decorative blobs with a single static one on screens `< md` (they're GPU-expensive on low-end Android).
+## Changes
 
-### 2. Code-split below-the-fold sections
+### 1. Remove render-blocking Google Fonts (biggest win, ~620 ms)
 
-`Index.tsx` eagerly imports `Gallery`, `Testimonials`, `Allies`, `FAQ`, `CTA`, `Method`, `Services`. On mobile these aren't visible for several seconds but inflate initial JS.
+In `src/index.css`, delete the top `@import url('https://fonts.googleapis.com/...')` line. Replace with non-blocking loading in `index.html`:
 
-Changes:
-- Convert `Gallery`, `Testimonials`, `Allies`, `FAQ`, `Method`, `Services` to `React.lazy()` with `<Suspense fallback={null}>`.
-- Wrap each in an `IntersectionObserver`-gated mount (or simply `Suspense` — Vite will create separate chunks loaded on demand once React renders them).
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="preload" as="style"
+  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+  onload="this.rel='stylesheet'"
+/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" /></noscript>
+```
 
-### 3. Responsive images (`srcSet` + `sizes`)
+Also drop the `300` and `500` weights — they aren't used in the design and cost extra bytes.
 
-Hero/gallery WebPs are served at full desktop resolution to phones. A 390 px-wide phone doesn't need a 1920 px image.
+### 2. Tighten LCP discovery
 
-Changes:
-- Generate 2 widths per hero/gallery image at build time (e.g. 768w and 1600w) using a small Node script that runs once and writes new files into `src/assets/michigan/`.
-- Update `Hero.tsx` and `Gallery.tsx` `<source>` tags with `srcSet="img-768.webp 768w, img-1600.webp 1600w"` and appropriate `sizes`.
-- Expected savings: 40–60% image bytes on mobile.
+- Remove the duplicate `<link rel="preload">` that `Hero.tsx` injects via `react-helmet-async` (Helmet runs after hydration, so it's redundant — the build-time Vite plugin already inlines a hashed preload into `<head>` before any JS runs).
+- Add `fetchpriority="high"` to the build-time preload tag (already present — verify) and add `imagesrcset`/`imagesizes` only if we add responsive variants (skip for now since asset is 60 KB).
+- Inline above-the-fold critical CSS for the hero text container so the headline paints without waiting for the full Tailwind bundle. (Optional; only if LCP still varies.)
 
-### 4. Preload + font hygiene
+### 3. Image delivery (~140 KiB)
 
-- Audit `index.html` and `index.css` for `@import` of Google Fonts. If present, switch to `<link rel="preconnect">` + `<link rel="preload" as="font" crossorigin>` for the one weight used above the fold; lazy-load the rest with `font-display: swap`.
+- **Header logo**: `logo-menu.webp` is currently rendered at `h-10 md:h-12` (40–48 px tall) but the source is much larger. Re-export it (or generate via `sharp` in a one-off script) at 192×96 max and replace the asset.
+- **Gallery thumbs** (`Gallery.tsx`): on mobile the grid shows ~180 px wide tiles but we serve the full 1200 px+ source. Generate `-sm.webp` (480 w) variants and use `srcSet`/`sizes`:
+  ```tsx
+  <img
+    src={imgFull} srcSet={`${imgSm} 480w, ${imgFull} 1200w`}
+    sizes="(max-width: 768px) 50vw, 25vw"
+    loading="lazy" decoding="async"
+  />
+  ```
+- **About / Services / Allies** images: same treatment if any exceed their displayed width by >2×.
 
-### 5. Mobile-only CSS lightening
+Use a one-off `sharp` script in `scripts/gen-responsive.mjs` (run once at build) to emit the `-sm` variants and commit them.
 
-- In `Hero.tsx`, gate the second blur blob and the `backdrop-blur` glass effects behind `md:` breakpoints. Backdrop-blur is one of the most expensive CSS properties on mobile GPUs.
-- Reduce the hero's `[clip-path:ellipse(...)]` decoration on small screens (cheap but adds paint area).
+### 4. Minor polish
 
-### 6. Defer non-critical work
+- Add `<meta http-equiv="x-dns-prefetch-control" content="on">` (cheap).
+- Confirm `Hero.tsx` no longer needs `Helmet` import after removing the preload — drop the import to shave a tiny bit of JS.
 
-- `BottomNav` mounts on every page — verify it doesn't bring heavy icons. (Quick check during implementation.)
-- Move `useReveal` IntersectionObserver setup to `requestIdleCallback` so it doesn't compete with first paint.
+## Files touched
 
-### Out of scope (handled by separate plans)
+- `src/index.css` — remove `@import` line
+- `index.html` — async font loading + reduced weights
+- `src/components/michigan/Hero.tsx` — drop Helmet preload + import
+- `src/components/michigan/Header.tsx` — swap logo asset reference if regenerated
+- `src/components/michigan/Gallery.tsx` (+ About/Services/Allies if needed) — `srcSet`/`sizes`
+- `scripts/gen-responsive.mjs` (new) — sharp-based generator
+- `src/assets/michigan/*-sm.webp` (new) — generated variants
 
-- Prerendering / SSG (already in `.lovable/plan.md` step 3).
-- Switching to a CDN-backed image transformer.
+## Expected impact
 
-### Technical notes
+| Metric | Before | Expected after |
+|---|---|---|
+| Render-blocking | 620 ms | ~0 ms |
+| LCP (mobile) | varies | consistent, ~200–400 ms earlier |
+| Transfer size | — | −140 to −250 KiB on mobile |
 
-- New build script: `scripts/resize-images.mjs` using `sharp`, run via `bun run resize:images` before commits when adding new assets. Add `sharp` as a devDependency.
-- Suspense boundaries: one shared boundary per "below-the-fold group" to avoid layout jank.
-- Preload tag for hero LCP must be in `index.html` (not Helmet) so it fires before JS — but the file path needs Vite's hashed output. Workaround: import the asset URL in `Hero.tsx` and inject the preload via `Helmet` on first render; that's still earlier than the `<img>` mount.
-
-### Expected impact (rough, based on code review)
-
-- Initial JS: ~30–40% smaller after code-splitting.
-- Hero image bytes on mobile: ~250 KB → ~60 KB.
-- LCP on mid-range Android: ~1.5–2.5s improvement.
-- TBT: meaningful drop from removing eager mounts of Gallery/Testimonials.
-
-After implementing, I'll suggest you re-run PageSpeed Insights to confirm the wins and identify any remaining items (likely third-party scripts or font-related).
+After deploy, re-run PageSpeed mobile and share the new report — the next likely target would be the React/vendor JS bundle (split `react-helmet-async` out of the critical path, or replace with native `<title>`/meta updates).
