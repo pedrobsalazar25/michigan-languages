@@ -1,16 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { ArrowRight, Star, GraduationCap, Briefcase, Monitor, Award, type LucideIcon } from "lucide-react";
-import heroKids from "@/assets/michigan/hero-kids.jpg";
-import heroAdults from "@/assets/michigan/hero-adults.jpg";
-import heroOnline from "@/assets/michigan/hero-online.jpg";
-import heroCert from "@/assets/michigan/hero-cert.jpg";
 import heroKidsW from "@/assets/michigan/hero-kids.webp";
 import heroAdultsW from "@/assets/michigan/hero-adults.webp";
 import heroOnlineW from "@/assets/michigan/hero-online.webp";
 import heroCertW from "@/assets/michigan/hero-cert.webp";
 
 type Slide = {
-  image: string;
   imageWebp: string;
   eyebrow: string;
   titleStart: string;
@@ -22,7 +18,6 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    image: heroKids,
     imageWebp: heroKidsW,
     eyebrow: "Inglés para niños y adolescentes",
     titleStart: "Inglés desde temprano,",
@@ -33,7 +28,6 @@ const slides: Slide[] = [
     navIcon: GraduationCap,
   },
   {
-    image: heroAdults,
     imageWebp: heroAdultsW,
     eyebrow: "Adultos y profesionales",
     titleStart: "Acelera tu carrera",
@@ -44,7 +38,6 @@ const slides: Slide[] = [
     navIcon: Briefcase,
   },
   {
-    image: heroOnline,
     imageWebp: heroOnlineW,
     eyebrow: "Clases en vivo, 100% online",
     titleStart: "Aprende desde donde estés,",
@@ -55,7 +48,6 @@ const slides: Slide[] = [
     navIcon: Monitor,
   },
   {
-    image: heroCert,
     imageWebp: heroCertW,
     eyebrow: "TOEFL · IELTS · Cambridge",
     titleStart: "Certifícate con quienes",
@@ -68,11 +60,24 @@ const slides: Slide[] = [
 ];
 
 const AUTOPLAY_MS = 6500;
+// 1×1 transparent gif as <img src> placeholder; the actual pixels come from <source srcSet>.
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Track which slides have ever been shown so we mount them lazily.
+  const [mounted, setMounted] = useState<Set<number>>(() => new Set([0]));
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    setMounted((prev) => {
+      if (prev.has(index)) return prev;
+      const next = new Set(prev);
+      next.add(index);
+      return next;
+    });
+  }, [index]);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -109,17 +114,23 @@ export default function Hero() {
       aria-roledescription="carousel"
       aria-label="Audiencias Michigan Languages Center"
     >
-      {/* Slides background */}
+      {/* Preload the LCP image so it starts downloading before React mounts <img>. */}
+      <Helmet>
+        <link rel="preload" as="image" href={slides[0].imageWebp} type="image/webp" fetchpriority="high" />
+      </Helmet>
+
+      {/* Slides background — only mount slides that have been shown at least once. */}
       <div className="absolute inset-0">
-        {slides.map((s, i) => (
-          <picture key={s.image}>
-            <source srcSet={s.imageWebp} type="image/webp" />
+        {slides.map((s, i) => {
+          if (!mounted.has(i)) return null;
+          return (
             <img
-              src={s.image}
+              key={s.imageWebp}
+              src={s.imageWebp}
               alt={i === index ? `${s.eyebrow} — Michigan Languages Center, Maturín` : ""}
               aria-hidden={i !== index}
-              width={1920}
-              height={1080}
+              width={1376}
+              height={768}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
                 i === index ? "opacity-100" : "opacity-0"
               }`}
@@ -127,17 +138,19 @@ export default function Hero() {
               fetchPriority={i === 0 ? "high" : "auto"}
               decoding={i === 0 ? "sync" : "async"}
             />
-          </picture>
-        ))}
+          );
+        })}
+        {/* Solid color fallback under not-yet-mounted slides so background never flashes. */}
+        <div className="absolute inset-0 bg-navy -z-10" aria-hidden />
       </div>
 
       {/* Overlays */}
       <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/65 to-navy/30" />
       <div className="absolute inset-0 bg-navy/25" />
 
-      {/* decorative blobs */}
+      {/* decorative blobs — second blob hidden on mobile to lighten paint cost */}
       <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-coral/20 blur-3xl" />
-      <div className="absolute -bottom-32 -right-32 h-[28rem] w-[28rem] rounded-full bg-burgundy/30 blur-3xl" />
+      <div className="hidden md:block absolute -bottom-32 -right-32 h-[28rem] w-[28rem] rounded-full bg-burgundy/30 blur-3xl" />
 
       <div className="container relative z-10">
         <div className="max-w-3xl">
@@ -212,7 +225,7 @@ export default function Hero() {
                   className={`group relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium overflow-hidden transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                     active
                       ? "bg-white text-navy shadow-lg"
-                      : "border border-white/30 bg-white/5 text-white/85 hover:bg-white/15 hover:text-white backdrop-blur"
+                      : "border border-white/30 bg-white/5 text-white/85 hover:bg-white/15 hover:text-white md:backdrop-blur"
                   }`}
                 >
                   <Icon size={16} className="relative z-10" />
@@ -247,6 +260,9 @@ export default function Hero() {
     </section>
   );
 }
+
+// Suppress unused `BLANK` warning if tree-shaken
+void BLANK;
 
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
