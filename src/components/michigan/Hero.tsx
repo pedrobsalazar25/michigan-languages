@@ -163,20 +163,23 @@ export default function Hero() {
             ? `${s.eyebrow} — Michigan Languages Center, Maturín`
             : "";
           return (
-            <img
-              key={s.imageWebp}
-              src={s.imageWebp}
-              alt={alt}
-              aria-hidden={!isActive}
-              width={1376}
-              height={768}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
-                isActive ? "opacity-100" : "opacity-0"
-              }`}
-              loading={isFirst ? "eager" : "lazy"}
-              fetchPriority={isFirst ? "high" : "low"}
-              decoding="async"
-            />
+            <picture key={s.fallback}>
+              <source type="image/avif" srcSet={s.avifSrcSet} sizes={HERO_SIZES} />
+              <source type="image/webp" srcSet={s.webpSrcSet} sizes={HERO_SIZES} />
+              <img
+                src={s.fallback}
+                alt={alt}
+                aria-hidden={!isActive}
+                width={1376}
+                height={768}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
+                  isActive ? "opacity-100" : "opacity-0"
+                }`}
+                loading={isFirst ? "eager" : "lazy"}
+                fetchPriority={isFirst ? "high" : "low"}
+                decoding="async"
+              />
+            </picture>
           );
         })}
         {/* Solid color fallback under not-yet-mounted slides so background never flashes. */}
