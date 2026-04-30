@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import logo from "@/assets/michigan/logo-menu.png";
-import logoWebp from "@/assets/michigan/logo-menu.webp";
+import logoWebp from "@/assets/michigan/logo-menu-sm.webp";
 import { useTheme } from "@/hooks/useTheme";
 
 const links = [

@@ -12,6 +12,13 @@ import g4w from "@/assets/michigan/gallery-04.webp";
 import g5w from "@/assets/michigan/gallery-05.webp";
 import g6w from "@/assets/michigan/gallery-06.webp";
 import g7w from "@/assets/michigan/gallery-07.webp";
+import g1ws from "@/assets/michigan/gallery-01-sm.webp";
+import g2ws from "@/assets/michigan/gallery-02-sm.webp";
+import g3ws from "@/assets/michigan/gallery-03-sm.webp";
+import g4ws from "@/assets/michigan/gallery-04-sm.webp";
+import g5ws from "@/assets/michigan/gallery-05-sm.webp";
+import g6ws from "@/assets/michigan/gallery-06-sm.webp";
+import g7ws from "@/assets/michigan/gallery-07-sm.webp";
 
 export default function Gallery() {
   return (
@@ -25,24 +32,40 @@ export default function Gallery() {
         </div>
 
         <div className="reveal grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 [grid-auto-rows:160px] md:[grid-auto-rows:200px]">
-          <Tile src={g1} webp={g1w} alt="Estudiantes en clase de inglés en Michigan Languages Center, Maturín" className="col-span-2 row-span-2" />
-          <Tile src={g2} webp={g2w} alt="Actividad grupal de práctica de inglés en aula de Michigan Languages Center" />
-          <Tile src={g3} webp={g3w} alt="Profesor explicando inglés a estudiantes en Maturín" />
-          <Tile src={g4} webp={g4w} alt="Instalaciones modernas de Michigan Languages Center en Maturín" className="row-span-2" />
-          <Tile src={g5} webp={g5w} alt="Estudiantes participando en taller de conversación en inglés" />
-          <Tile src={g6} webp={g6w} alt="Ceremonia de entrega de certificados de inglés Michigan" />
-          <Tile src={g7} webp={g7w} alt="Evento académico de Michigan Languages Center con estudiantes y profesores" className="col-span-2" />
+          <Tile src={g1} webp={g1w} webpSm={g1ws} alt="Estudiantes en clase de inglés en Michigan Languages Center, Maturín" className="col-span-2 row-span-2" />
+          <Tile src={g2} webp={g2w} webpSm={g2ws} alt="Actividad grupal de práctica de inglés en aula de Michigan Languages Center" />
+          <Tile src={g3} webp={g3w} webpSm={g3ws} alt="Profesor explicando inglés a estudiantes en Maturín" />
+          <Tile src={g4} webp={g4w} webpSm={g4ws} alt="Instalaciones modernas de Michigan Languages Center en Maturín" className="row-span-2" />
+          <Tile src={g5} webp={g5w} webpSm={g5ws} alt="Estudiantes participando en taller de conversación en inglés" />
+          <Tile src={g6} webp={g6w} webpSm={g6ws} alt="Ceremonia de entrega de certificados de inglés Michigan" />
+          <Tile src={g7} webp={g7w} webpSm={g7ws} alt="Evento académico de Michigan Languages Center con estudiantes y profesores" className="col-span-2" />
         </div>
       </div>
     </section>
   );
 }
 
-function Tile({ src, webp, alt, className = "" }: { src: string; webp: string; alt: string; className?: string }) {
+function Tile({
+  src,
+  webp,
+  webpSm,
+  alt,
+  className = "",
+}: {
+  src: string;
+  webp: string;
+  webpSm: string;
+  alt: string;
+  className?: string;
+}) {
   return (
     <div className={`group relative overflow-hidden rounded-2xl shadow-card ${className}`}>
       <picture>
-        <source srcSet={webp} type="image/webp" />
+        <source
+          type="image/webp"
+          srcSet={`${webpSm} 480w, ${webp} 1200w`}
+          sizes="(max-width: 768px) 50vw, 25vw"
+        />
         <img
           src={src}
           alt={alt}
