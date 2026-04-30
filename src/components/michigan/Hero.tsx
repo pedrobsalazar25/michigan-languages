@@ -113,23 +113,53 @@ export default function Hero() {
     });
   }, [index]);
 
-  // After LCP paints, prefetch the next slide so the first auto-advance is instant.
-  // Uses requestIdleCallback so it never competes with the LCP fetch.
+  // After LCP paints, prefetch slide #2 so the first auto-advance is instant.
+  // Picks the *same* variant the browser will resolve from the <picture> srcset
+  // (matching viewport width) so the prefetch is reused — not re-downloaded.
+  // Also skips the prefetch if the resource is already in HTTP/preload cache.
   useEffect(() => {
     if (typeof window === "undefined") return;
+
+    const next = slides[1];
+    if (!next) return;
+
+    // Pick the smallest srcset entry whose width >= viewport CSS width × DPR.
+    // Mirrors the algorithm browsers use for `<source srcset … sizes="100vw">`.
+    const pickVariant = (srcset: string): string => {
+      const entries = srcset
+        .split(",")
+        .map((s) => s.trim())
+        .map((s) => {
+          const [url, w] = s.split(/\s+/);
+          return { url, w: parseInt(w, 10) || 0 };
+        })
+        .sort((a, b) => a.w - b.w);
+      const target = Math.ceil(window.innerWidth * (window.devicePixelRatio || 1));
+      const match = entries.find((e) => e.w >= target) ?? entries[entries.length - 1];
+      return match.url;
+    };
+
+    const href = pickVariant(next.avifSrcSet);
+
+    // Skip if already fetched (covers reloads with warm HTTP cache, HMR, and
+    // subsequent renders) — checked via PerformanceResourceTiming.
+    const alreadyFetched =
+      performance.getEntriesByType("resource").some((e) => e.name.endsWith(href)) ||
+      !!document.head.querySelector(`link[rel="prefetch"][href="${href}"]`);
+    if (alreadyFetched) return;
+
     const schedule =
-      (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
-        .requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+      (window as unknown as {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      }).requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+
     const handle = schedule(
       () => {
-        const next = slides[1];
-        if (!next) return;
         const link = document.createElement("link");
         link.rel = "prefetch";
         link.as = "image";
         link.type = "image/avif";
-        // Pick the 640w variant (first entry in srcset) — smallest, enough for mobile.
-        link.href = next.avifSrcSet.split(",")[0].trim().split(" ")[0];
+        link.href = href;
         (link as HTMLLinkElement & { fetchPriority?: string }).fetchPriority = "low";
         document.head.appendChild(link);
       },
