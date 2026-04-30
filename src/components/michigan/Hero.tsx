@@ -123,20 +123,27 @@ export default function Hero() {
       <div className="absolute inset-0">
         {slides.map((s, i) => {
           if (!mounted.has(i)) return null;
+          const isFirst = i === 0;
+          const isActive = i === index;
+          // Keep the first slide's alt stable so it's always present in the
+          // initial HTML — helps Lighthouse identify a single LCP element.
+          const alt = isFirst || isActive
+            ? `${s.eyebrow} — Michigan Languages Center, Maturín`
+            : "";
           return (
             <img
               key={s.imageWebp}
               src={s.imageWebp}
-              alt={i === index ? `${s.eyebrow} — Michigan Languages Center, Maturín` : ""}
-              aria-hidden={i !== index}
+              alt={alt}
+              aria-hidden={!isActive}
               width={1376}
               height={768}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
-                i === index ? "opacity-100" : "opacity-0"
+                isActive ? "opacity-100" : "opacity-0"
               }`}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              decoding={i === 0 ? "sync" : "async"}
+              loading={isFirst ? "eager" : "lazy"}
+              fetchPriority={isFirst ? "high" : "low"}
+              decoding="async"
             />
           );
         })}
