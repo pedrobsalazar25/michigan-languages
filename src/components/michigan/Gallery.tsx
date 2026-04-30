@@ -85,8 +85,10 @@ export default function Gallery() {
 
 function Tile({
   src,
-  webp,
-  webpSm,
+  avif480,
+  avif800,
+  webp480,
+  webp800,
   blur,
   alt,
   className = "",
