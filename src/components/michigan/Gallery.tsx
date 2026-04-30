@@ -147,8 +147,13 @@ function Tile({
       {inView && (
         <picture>
           <source
+            type="image/avif"
+            srcSet={`${avif480} 480w, ${avif800} 800w`}
+            sizes="(max-width: 768px) 50vw, 25vw"
+          />
+          <source
             type="image/webp"
-            srcSet={`${webpSm} 480w, ${webp} 1200w`}
+            srcSet={`${webp480} 480w, ${webp800} 800w`}
             sizes="(max-width: 768px) 50vw, 25vw"
           />
           <img
