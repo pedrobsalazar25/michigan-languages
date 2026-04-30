@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { ArrowRight, Star, GraduationCap, Briefcase, Monitor, Award, type LucideIcon } from "lucide-react";
 import heroKidsW from "@/assets/michigan/hero-kids.webp";
 import heroAdultsW from "@/assets/michigan/hero-adults.webp";
@@ -114,10 +113,8 @@ export default function Hero() {
       aria-roledescription="carousel"
       aria-label="Audiencias Michigan Languages Center"
     >
-      {/* Preload the LCP image so it starts downloading before React mounts <img>. */}
-      <Helmet>
-        <link rel="preload" as="image" href={slides[0].imageWebp} type="image/webp" />
-      </Helmet>
+      {/* LCP hero image is preloaded at build time via the Vite plugin in vite.config.ts
+          (uses the hashed asset URL with fetchpriority="high"), so no runtime preload here. */}
 
       {/* Slides background — only mount slides that have been shown at least once. */}
       <div className="absolute inset-0">
