@@ -1,19 +1,22 @@
 import { Helmet } from "react-helmet-async";
+import { lazy, Suspense } from "react";
 import { useReveal } from "@/hooks/useReveal";
 import Header from "@/components/michigan/Header";
 import Hero from "@/components/michigan/Hero";
 import Stats from "@/components/michigan/Stats";
 import About from "@/components/michigan/About";
 import Courses from "@/components/michigan/Courses";
-import Method from "@/components/michigan/Method";
-import Services from "@/components/michigan/Services";
-import Gallery from "@/components/michigan/Gallery";
-import Testimonials from "@/components/michigan/Testimonials";
-import Allies from "@/components/michigan/Allies";
-import FAQ from "@/components/michigan/FAQ";
-import CTA from "@/components/michigan/CTA";
-import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
+
+// Below-the-fold sections — code-split to shrink initial JS on mobile.
+const Method = lazy(() => import("@/components/michigan/Method"));
+const Services = lazy(() => import("@/components/michigan/Services"));
+const Gallery = lazy(() => import("@/components/michigan/Gallery"));
+const Testimonials = lazy(() => import("@/components/michigan/Testimonials"));
+const Allies = lazy(() => import("@/components/michigan/Allies"));
+const FAQ = lazy(() => import("@/components/michigan/FAQ"));
+const CTA = lazy(() => import("@/components/michigan/CTA"));
+const Footer = lazy(() => import("@/components/michigan/Footer"));
 
 const SITE_URL = "https://michigan-bloom-landing.lovable.app";
 const TITLE =
@@ -45,16 +48,20 @@ const Index = () => {
           <Stats />
           <About />
           <Courses />
-          <Method />
-          <Services />
-          <Gallery />
-          <Testimonials />
-          <Allies />
-          <FAQ />
-          <CTA />
+          <Suspense fallback={null}>
+            <Method />
+            <Services />
+            <Gallery />
+            <Testimonials />
+            <Allies />
+            <FAQ />
+            <CTA />
+          </Suspense>
         </main>
         <div className="hidden lg:block">
-          <Footer />
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
         </div>
         <BottomNav />
       </div>
