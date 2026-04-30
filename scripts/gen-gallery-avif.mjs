@@ -3,7 +3,8 @@ import { readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 
 const dir = "src/assets/michigan";
-const files = (await readdir(dir)).filter((f) => /^gallery-\d+\.webp$/.test(f) && !/-(sm|\d+)\.webp$/.test(f)).sort();
+// Only the base files like gallery-01.webp, NOT gallery-01-320.webp etc.
+const files = (await readdir(dir)).filter((f) => /^gallery-\d{2}\.webp$/.test(f)).sort();
 
 // New breakpoints aligned to actual rendered widths:
 //   - 320w: small phones, single-col tiles (~50vw of 360-414px viewport)
