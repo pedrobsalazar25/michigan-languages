@@ -49,8 +49,10 @@ export default function Header() {
                 src={logo}
                 alt="Michigan Languages Center"
                 className="h-10 md:h-12 w-auto"
-                fetchPriority="high"
-                decoding="sync"
+                width={160}
+                height={48}
+                fetchPriority="low"
+                decoding="async"
               />
             </picture>
           </a>
