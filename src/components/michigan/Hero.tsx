@@ -117,8 +117,6 @@ export default function Hero() {
       {/* Preload the LCP image so it starts downloading before React mounts <img>. */}
       <Helmet>
         <link rel="preload" as="image" href={slides[0].imageWebp} type="image/webp" />
-        {/* hint browsers that this is a high-priority resource */}
-        <link rel="preload" as="image" href={slides[0].imageWebp} type="image/webp" />
       </Helmet>
 
       {/* Slides background — only mount slides that have been shown at least once. */}
