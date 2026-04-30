@@ -113,6 +113,36 @@ export default function Hero() {
     });
   }, [index]);
 
+  // After LCP paints, prefetch the next slide so the first auto-advance is instant.
+  // Uses requestIdleCallback so it never competes with the LCP fetch.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const schedule =
+      (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
+        .requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    const handle = schedule(
+      () => {
+        const next = slides[1];
+        if (!next) return;
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.as = "image";
+        link.type = "image/avif";
+        // Pick the 640w variant (first entry in srcset) — smallest, enough for mobile.
+        link.href = next.avifSrcSet.split(",")[0].trim().split(" ")[0];
+        (link as HTMLLinkElement & { fetchPriority?: string }).fetchPriority = "low";
+        document.head.appendChild(link);
+      },
+      { timeout: 2500 }
+    );
+    return () => {
+      const cancel =
+        (window as unknown as { cancelIdleCallback?: (h: number) => void }).cancelIdleCallback ??
+        ((h: number) => window.clearTimeout(h));
+      cancel(handle);
+    };
+  }, []);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || paused) return;
