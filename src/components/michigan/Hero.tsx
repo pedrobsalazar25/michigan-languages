@@ -1,12 +1,37 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Star, GraduationCap, Briefcase, Monitor, Award, type LucideIcon } from "lucide-react";
-import heroKidsW from "@/assets/michigan/hero-kids.webp";
-import heroAdultsW from "@/assets/michigan/hero-adults.webp";
-import heroOnlineW from "@/assets/michigan/hero-online.webp";
-import heroCertW from "@/assets/michigan/hero-cert.webp";
+
+// Hero slide #1 — LCP. Multiple widths so mobile downloads ~22 KB instead of 50+ KB.
+import heroKidsA640 from "@/assets/michigan/hero-kids-640.avif";
+import heroKidsA1024 from "@/assets/michigan/hero-kids-1024.avif";
+import heroKidsA1376 from "@/assets/michigan/hero-kids-1376.avif";
+import heroKidsW640 from "@/assets/michigan/hero-kids-640.webp";
+import heroKidsW1024 from "@/assets/michigan/hero-kids-1024.webp";
+import heroKidsW1376 from "@/assets/michigan/hero-kids-1376.webp";
+// Slide #2 — prefetched after LCP for instant transition.
+import heroAdultsA640 from "@/assets/michigan/hero-adults-640.avif";
+import heroAdultsA1024 from "@/assets/michigan/hero-adults-1024.avif";
+import heroAdultsA1376 from "@/assets/michigan/hero-adults-1376.avif";
+import heroAdultsW640 from "@/assets/michigan/hero-adults-640.webp";
+import heroAdultsW1024 from "@/assets/michigan/hero-adults-1024.webp";
+import heroAdultsW1376 from "@/assets/michigan/hero-adults-1376.webp";
+import heroOnlineA640 from "@/assets/michigan/hero-online-640.avif";
+import heroOnlineA1024 from "@/assets/michigan/hero-online-1024.avif";
+import heroOnlineA1376 from "@/assets/michigan/hero-online-1376.avif";
+import heroOnlineW640 from "@/assets/michigan/hero-online-640.webp";
+import heroOnlineW1024 from "@/assets/michigan/hero-online-1024.webp";
+import heroOnlineW1376 from "@/assets/michigan/hero-online-1376.webp";
+import heroCertA640 from "@/assets/michigan/hero-cert-640.avif";
+import heroCertA1024 from "@/assets/michigan/hero-cert-1024.avif";
+import heroCertA1376 from "@/assets/michigan/hero-cert-1376.avif";
+import heroCertW640 from "@/assets/michigan/hero-cert-640.webp";
+import heroCertW1024 from "@/assets/michigan/hero-cert-1024.webp";
+import heroCertW1376 from "@/assets/michigan/hero-cert-1376.webp";
 
 type Slide = {
-  imageWebp: string;
+  avifSrcSet: string;
+  webpSrcSet: string;
+  fallback: string;
   eyebrow: string;
   titleStart: string;
   titleAccent: string;
@@ -15,9 +40,13 @@ type Slide = {
   navIcon: LucideIcon;
 };
 
+const HERO_SIZES = "100vw";
+
 const slides: Slide[] = [
   {
-    imageWebp: heroKidsW,
+    avifSrcSet: `${heroKidsA640} 640w, ${heroKidsA1024} 1024w, ${heroKidsA1376} 1376w`,
+    webpSrcSet: `${heroKidsW640} 640w, ${heroKidsW1024} 1024w, ${heroKidsW1376} 1376w`,
+    fallback: heroKidsW1024,
     eyebrow: "Inglés para niños y adolescentes",
     titleStart: "Inglés desde temprano,",
     titleAccent: "futuro sin límites",
@@ -27,7 +56,9 @@ const slides: Slide[] = [
     navIcon: GraduationCap,
   },
   {
-    imageWebp: heroAdultsW,
+    avifSrcSet: `${heroAdultsA640} 640w, ${heroAdultsA1024} 1024w, ${heroAdultsA1376} 1376w`,
+    webpSrcSet: `${heroAdultsW640} 640w, ${heroAdultsW1024} 1024w, ${heroAdultsW1376} 1376w`,
+    fallback: heroAdultsW1024,
     eyebrow: "Adultos y profesionales",
     titleStart: "Acelera tu carrera",
     titleAccent: "con inglés real",
@@ -37,7 +68,9 @@ const slides: Slide[] = [
     navIcon: Briefcase,
   },
   {
-    imageWebp: heroOnlineW,
+    avifSrcSet: `${heroOnlineA640} 640w, ${heroOnlineA1024} 1024w, ${heroOnlineA1376} 1376w`,
+    webpSrcSet: `${heroOnlineW640} 640w, ${heroOnlineW1024} 1024w, ${heroOnlineW1376} 1376w`,
+    fallback: heroOnlineW1024,
     eyebrow: "Clases en vivo, 100% online",
     titleStart: "Aprende desde donde estés,",
     titleAccent: "con el mismo nivel",
@@ -47,7 +80,9 @@ const slides: Slide[] = [
     navIcon: Monitor,
   },
   {
-    imageWebp: heroCertW,
+    avifSrcSet: `${heroCertA640} 640w, ${heroCertA1024} 1024w, ${heroCertA1376} 1376w`,
+    webpSrcSet: `${heroCertW640} 640w, ${heroCertW1024} 1024w, ${heroCertW1376} 1376w`,
+    fallback: heroCertW1024,
     eyebrow: "TOEFL · IELTS · Cambridge",
     titleStart: "Certifícate con quienes",
     titleAccent: "saben enseñar inglés",
