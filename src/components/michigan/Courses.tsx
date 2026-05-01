@@ -130,8 +130,9 @@ export default function Courses() {
             <>
               <div className="relative h-48 md:h-56 overflow-hidden">
                 <picture>
-                  <source srcSet={selected.imgWebp} type="image/webp" />
-                  <img src={selected.img} alt={selected.title} className="w-full h-full object-cover" />
+                  <source type="image/avif" srcSet={selected.avifSrcSet} sizes="(max-width: 768px) 100vw, 768px" />
+                  <source type="image/webp" srcSet={selected.webpSrcSet} sizes="(max-width: 768px) 100vw, 768px" />
+                  <img src={selected.img} alt={selected.title} width={960} height={594} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
