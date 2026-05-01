@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import logo from "@/assets/michigan/logo-menu.png";
-import logoWebp from "@/assets/michigan/logo-menu-sm.webp";
+import logoWebp128 from "@/assets/michigan/logo-menu-128.webp";
+import logoWebp256 from "@/assets/michigan/logo-menu-256.webp";
 import { useTheme } from "@/hooks/useTheme";
 
 const links = [
@@ -44,7 +45,7 @@ export default function Header() {
             }`}
           >
             <picture>
-              <source srcSet={logoWebp} type="image/webp" />
+              <source type="image/webp" srcSet={`${logoWebp128} 1x, ${logoWebp256} 2x`} />
               <img
                 src={logo}
                 alt="Michigan Languages Center"

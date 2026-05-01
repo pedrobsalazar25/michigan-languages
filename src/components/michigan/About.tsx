@@ -1,6 +1,11 @@
 import { Check } from "lucide-react";
 import about from "@/assets/michigan/gallery-12.jpg";
-import aboutWebp from "@/assets/michigan/gallery-12.webp";
+import aboutA480 from "@/assets/michigan/gallery-12-about-480.avif";
+import aboutA720 from "@/assets/michigan/gallery-12-about-720.avif";
+import aboutA960 from "@/assets/michigan/gallery-12-about-960.avif";
+import aboutW480 from "@/assets/michigan/gallery-12-about-480.webp";
+import aboutW720 from "@/assets/michigan/gallery-12-about-720.webp";
+import aboutW960 from "@/assets/michigan/gallery-12-about-960.webp";
 
 const values = ["Ética", "Compromiso", "Excelencia", "Mejoramiento Continuo"];
 
@@ -50,10 +55,21 @@ export default function About() {
             <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-coral/30 via-light-rose/20 to-periwinkle/20 blur-2xl" />
             <div className="relative rounded-[2rem] overflow-hidden shadow-deep">
               <picture>
-                <source srcSet={aboutWebp} type="image/webp" />
+                <source
+                  type="image/avif"
+                  srcSet={`${aboutA480} 480w, ${aboutA720} 720w, ${aboutA960} 960w`}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <source
+                  type="image/webp"
+                  srcSet={`${aboutW480} 480w, ${aboutW720} 720w, ${aboutW960} 960w`}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
                 <img
                   src={about}
                   alt="Michigan Languages Center"
+                  width={960}
+                  height={1264}
                   className="w-full h-[480px] md:h-[560px] object-cover"
                   loading="lazy"
                   decoding="async"

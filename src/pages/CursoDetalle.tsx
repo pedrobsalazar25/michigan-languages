@@ -95,12 +95,13 @@ const CursoDetalle = () => {
         <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
           <div className="absolute inset-0">
             <picture>
-              <source srcSet={course.imgWebp} type="image/webp" />
+              <source type="image/avif" srcSet={course.avifSrcSet} sizes="100vw" />
+              <source type="image/webp" srcSet={course.webpSrcSet} sizes="100vw" />
               <img
                 src={course.img}
                 alt={`${course.title} — ${course.level}`}
-                width={1920}
-                height={1080}
+                width={960}
+                height={594}
                 fetchPriority="high"
                 decoding="sync"
                 className="w-full h-full object-cover"
@@ -302,10 +303,13 @@ const CursoDetalle = () => {
                   >
                     <div className="relative sm:w-48 h-40 sm:h-auto shrink-0 overflow-hidden">
                       <picture>
-                        <source srcSet={o.imgWebp} type="image/webp" />
+                        <source type="image/avif" srcSet={o.avifSrcSet} sizes="(max-width: 640px) 100vw, 200px" />
+                        <source type="image/webp" srcSet={o.webpSrcSet} sizes="(max-width: 640px) 100vw, 200px" />
                         <img
                           src={o.img}
                           alt={o.title}
+                          width={400}
+                          height={248}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                           loading="lazy"
                           decoding="async"
