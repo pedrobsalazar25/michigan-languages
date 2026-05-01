@@ -58,10 +58,13 @@ export default function Courses() {
             <article key={i} className="reveal glass-card overflow-hidden flex flex-col">
               <div className="relative h-56 overflow-hidden">
                 <picture>
-                  <source srcSet={c.imgWebp} type="image/webp" />
+                  <source type="image/avif" srcSet={c.avifSrcSet} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <source type="image/webp" srcSet={c.webpSrcSet} sizes="(max-width: 768px) 100vw, 33vw" />
                   <img
                     src={c.img}
                     alt={c.title}
+                    width={640}
+                    height={396}
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                     loading="lazy"
                     decoding="async"
