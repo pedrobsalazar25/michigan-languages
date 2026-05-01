@@ -5,10 +5,40 @@ import c1w from "@/assets/michigan/curso-michigan-1.webp";
 import c2w from "@/assets/michigan/curso-michigan-3.webp";
 import c3w from "@/assets/michigan/curso-michigan-2.webp";
 
+// Responsive variants (avif + webp, 400/640/960)
+import c1a400 from "@/assets/michigan/curso-michigan-1-400.avif";
+import c1a640 from "@/assets/michigan/curso-michigan-1-640.avif";
+import c1a960 from "@/assets/michigan/curso-michigan-1-960.avif";
+import c1w400 from "@/assets/michigan/curso-michigan-1-400.webp";
+import c1w640 from "@/assets/michigan/curso-michigan-1-640.webp";
+import c1w960 from "@/assets/michigan/curso-michigan-1-960.webp";
+
+// Note: data order is c1=level-1 (file 1), c2=avanzado-i (file 3), c3=avanzado-ii (file 2)
+import c2a400 from "@/assets/michigan/curso-michigan-3-400.avif";
+import c2a640 from "@/assets/michigan/curso-michigan-3-640.avif";
+import c2a960 from "@/assets/michigan/curso-michigan-3-960.avif";
+import c2w400 from "@/assets/michigan/curso-michigan-3-400.webp";
+import c2w640 from "@/assets/michigan/curso-michigan-3-640.webp";
+import c2w960 from "@/assets/michigan/curso-michigan-3-960.webp";
+
+import c3a400 from "@/assets/michigan/curso-michigan-2-400.avif";
+import c3a640 from "@/assets/michigan/curso-michigan-2-640.avif";
+import c3a960 from "@/assets/michigan/curso-michigan-2-960.avif";
+import c3w400 from "@/assets/michigan/curso-michigan-2-400.webp";
+import c3w640 from "@/assets/michigan/curso-michigan-2-640.webp";
+import c3w960 from "@/assets/michigan/curso-michigan-2-960.webp";
+
+const srcset = (a: string, b: string, c: string) =>
+  `${a} 400w, ${b} 640w, ${c} 960w`;
+
 export type Course = {
   slug: string;
   img: string;
   imgWebp: string;
+  /** AVIF srcset, "url 400w, url 640w, url 960w". */
+  avifSrcSet: string;
+  /** WebP srcset, "url 400w, url 640w, url 960w". */
+  webpSrcSet: string;
   badge: string;
   badgeBg: string;
   title: string;
@@ -29,6 +59,8 @@ export const courses: Course[] = [
     slug: "level-1",
     img: c1,
     imgWebp: c1w,
+    avifSrcSet: srcset(c1a400, c1a640, c1a960),
+    webpSrcSet: srcset(c1w400, c1w640, c1w960),
     badge: "Principiante",
     badgeBg: "bg-coral",
     title: "Curso de inglés Level 1",
@@ -65,6 +97,8 @@ export const courses: Course[] = [
     slug: "avanzado-i",
     img: c2,
     imgWebp: c2w,
+    avifSrcSet: srcset(c2a400, c2a640, c2a960),
+    webpSrcSet: srcset(c2w400, c2w640, c2w960),
     badge: "Intermedio",
     badgeBg: "bg-navy",
     title: "Curso de inglés Avanzado I",
@@ -101,6 +135,8 @@ export const courses: Course[] = [
     slug: "avanzado-ii",
     img: c3,
     imgWebp: c3w,
+    avifSrcSet: srcset(c3a400, c3a640, c3a960),
+    webpSrcSet: srcset(c3w400, c3w640, c3w960),
     badge: "Avanzado",
     badgeBg: "bg-burgundy",
     title: "Curso de inglés Avanzado II",
