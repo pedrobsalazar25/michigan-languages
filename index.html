@@ -8,21 +8,16 @@
     <link rel="preconnect" href="https://wa.me" />
     <link rel="dns-prefetch" href="https://wa.me" />
 
-    <!-- Async, non-render-blocking webfont -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Self-hosted Plus Jakarta Sans (defined via @font-face in src/index.css).
+         Preload the latin subset (covers Spanish copy 100%) so the woff2 starts
+         downloading in parallel with the JS/CSS, eliminating the FOUT delay. -->
     <link
       rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
+      as="font"
+      type="font/woff2"
+      href="/fonts/jakarta-latin.woff2"
+      crossorigin="anonymous"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-      />
-    </noscript>
 
     <title>Michigan Languages Center — Cursos de inglés en Maturín | +30 años</title>
     <meta name="description" content="Academia de inglés en Maturín, Venezuela con más de 30 años de experiencia. Cursos básico, intermedio y avanzado, presencial y online vía WhatsApp. Certificación reconocida nacional e internacionalmente." />
