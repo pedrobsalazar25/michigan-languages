@@ -125,13 +125,10 @@ const Cursos = () => {
                 <div className="lg:col-span-2">
                   <div className="relative rounded-3xl overflow-hidden shadow-card aspect-[4/3]">
                     <picture>
-                      <source type="image/avif" srcSet={c.avifSrcSet} sizes="(max-width: 1024px) 100vw, 40vw" />
-                      <source type="image/webp" srcSet={c.webpSrcSet} sizes="(max-width: 1024px) 100vw, 40vw" />
+                      <source srcSet={c.imgWebp} type="image/webp" />
                       <img
                         src={c.img}
                         alt={c.title}
-                        width={640}
-                        height={480}
                         className="w-full h-full object-cover"
                         loading={idx === 0 ? "eager" : "lazy"}
                         decoding="async"
