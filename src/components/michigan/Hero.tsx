@@ -116,10 +116,8 @@ export default function Hero() {
       aria-roledescription="carousel"
       aria-label="Audiencias Michigan Languages Center"
     >
-      {/* Preload the LCP image so it starts downloading before React mounts <img>. */}
-      <Helmet>
-        <link rel="preload" as="image" href={slides[0].imageWebp} type="image/webp" />
-      </Helmet>
+      {/* LCP image is preloaded statically from index.html (see <link rel="preload">). */}
+
 
       {/* Slides background — only mount slides that have been shown at least once. */}
       <div className="absolute inset-0">
