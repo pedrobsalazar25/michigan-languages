@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { ArrowRight, Star, GraduationCap, Briefcase, Monitor, Award, type LucideIcon } from "lucide-react";
-import heroKidsW from "@/assets/michigan/hero-kids.webp";
 import heroAdultsW from "@/assets/michigan/hero-adults.webp";
 import heroOnlineW from "@/assets/michigan/hero-online.webp";
 import heroCertW from "@/assets/michigan/hero-cert.webp";
+
+// Served from /public so <link rel="preload"> in index.html matches the <img src> exactly,
+// guaranteeing a single early download for the LCP image across all devices.
+const heroKidsW = "/hero-kids.webp";
 
 type Slide = {
   imageWebp: string;
@@ -114,10 +116,8 @@ export default function Hero() {
       aria-roledescription="carousel"
       aria-label="Audiencias Michigan Languages Center"
     >
-      {/* Preload the LCP image so it starts downloading before React mounts <img>. */}
-      <Helmet>
-        <link rel="preload" as="image" href={slides[0].imageWebp} type="image/webp" />
-      </Helmet>
+      {/* LCP image is preloaded statically from index.html (see <link rel="preload">). */}
+
 
       {/* Slides background — only mount slides that have been shown at least once. */}
       <div className="absolute inset-0">
