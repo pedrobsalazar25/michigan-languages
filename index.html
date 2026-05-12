@@ -5,11 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0F1B3D" />
 
+    <!-- LCP image: highest priority, preloaded before anything else competes for bandwidth. -->
+    <link rel="preload" as="image" href="/hero-kids.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Critical origins for the LCP and below-the-fold actions. -->
     <link rel="preconnect" href="https://wa.me" />
     <link rel="dns-prefetch" href="https://wa.me" />
 
-    <!-- LCP image: preload as early as possible so it lands before React hydrates -->
-    <link rel="preload" as="image" href="/hero-kids.webp" type="image/webp" fetchpriority="high" />
+    <!-- Fonts: preconnect early, then load the stylesheet at lower priority so it does NOT
+         out-prioritize the LCP image. `media=print` + onload swap defers parsing until idle,
+         and the <noscript> fallback keeps it accessible without JS. Reduced subset (400/600/700)
+         shrinks bytes and speeds up first paint on mobile. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    </noscript>
 
     <title>Michigan Languages Center — Cursos de inglés en Maturín | +30 años</title>
     <meta name="description" content="Academia de inglés en Maturín, Venezuela con más de 30 años de experiencia. Cursos básico, intermedio y avanzado, presencial y online vía WhatsApp. Certificación reconocida nacional e internacionalmente." />
