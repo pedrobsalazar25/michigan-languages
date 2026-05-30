@@ -9,6 +9,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { courses as sharedCourses, type Course as SharedCourse } from "@/data/courses";
+import RegistrationModal from "./RegistrationModal";
 
 type Course = SharedCourse;
 
