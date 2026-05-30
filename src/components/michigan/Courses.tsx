@@ -229,6 +229,12 @@ export default function Courses() {
           )}
         </DialogContent>
       </Dialog>
+
+      <RegistrationModal
+        open={!!enrolling}
+        onOpenChange={(o) => !o && setEnrolling(null)}
+        courseTitle={enrolling?.title ?? ""}
+      />
     </section>
   );
 }
