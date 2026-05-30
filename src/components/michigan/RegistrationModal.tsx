@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MessageCircle, Mail, GraduationCap } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const SCHEDULES = [
   "Mañana: 8:00 a.m. – 11:30 a.m.",
