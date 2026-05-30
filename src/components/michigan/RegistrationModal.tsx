@@ -165,17 +165,18 @@ export default function RegistrationModal({ open, onOpenChange, courseTitle, cou
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 text-sm font-semibold transition-all shadow-lg"
+              disabled={submitting}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 text-sm font-semibold transition-all shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isDesktop ? (
                 <>
                   <Mail size={16} />
-                  Enviar inscripción
+                  {submitting ? "Enviando…" : "Enviar inscripción"}
                 </>
               ) : (
                 <>
                   <MessageCircle size={16} />
-                  Enviar por WhatsApp
+                  {submitting ? "Enviando…" : "Enviar por WhatsApp"}
                 </>
               )}
             </button>
