@@ -61,7 +61,7 @@ export default function Header() {
                 key={l.href}
                 href={l.href}
                 className={`text-sm font-medium transition-colors hover:text-primary ${
-                  scrolled ? "text-navy dark:text-foreground" : "text-white"
+                  scrolled ? "text-navy" : "text-white"
                 }`}
               >
                 {l.label}
@@ -75,7 +75,7 @@ export default function Header() {
               aria-label="Toggle theme"
               className={`p-2 rounded-full transition-all ${
                 scrolled
-                  ? "text-navy dark:text-foreground hover:bg-blush dark:hover:bg-secondary"
+                  ? "text-navy hover:bg-blush"
                   : "text-white hover:bg-white/15"
               }`}
             >
@@ -89,7 +89,7 @@ export default function Header() {
             </a>
             <button
               className={`lg:hidden p-2 rounded-full ${
-                scrolled ? "text-navy dark:text-foreground" : "text-white"
+                scrolled ? "text-navy" : "text-white"
               }`}
               onClick={() => setOpen((v) => !v)}
               aria-label="Menu"
