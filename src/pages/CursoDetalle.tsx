@@ -265,15 +265,14 @@ const CursoDetalle = () => {
                   <SidebarRow label="Modalidad" value={course.mode} />
                 </ul>
 
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setEnrollOpen(true)}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-coral text-white px-6 py-3.5 text-sm font-semibold transition-all shadow-lg"
                 >
                   <MessageCircle size={16} />
-                  Inscribirme por WhatsApp
-                </a>
+                  Inscribirme ahora
+                </button>
                 <a
                   href="https://wa.me/34604065849?text=Hola,%20quiero%20hacer%20la%20prueba%20de%20ubicación%20gratuita."
                   target="_blank"
