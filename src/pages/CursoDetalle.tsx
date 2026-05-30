@@ -149,15 +149,14 @@ const CursoDetalle = () => {
               </div>
 
               <div className="mt-10 flex flex-wrap gap-4 items-center">
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setEnrollOpen(true)}
                   className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-7 py-4 text-base font-semibold shadow-red transition-all hover:-translate-y-0.5"
                 >
                   <MessageCircle size={18} />
-                  Inscribirme por WhatsApp
-                </a>
+                  Inscribirme ahora
+                </button>
                 <div className="text-white">
                   <div className="text-xs uppercase tracking-widest text-white/70">
                     Inversión
