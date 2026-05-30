@@ -27,6 +27,7 @@ const CursoDetalle = () => {
   const { slug } = useParams<{ slug: string }>();
   const course = courses.find((c) => c.slug === slug);
   const others = courses.filter((c) => c.slug !== slug);
+  const [enrollOpen, setEnrollOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
