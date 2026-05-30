@@ -74,6 +74,10 @@ export default {
         "scale-in": { "0%": { opacity: "0", transform: "scale(0.96)" }, "100%": { opacity: "1", transform: "scale(1)" } },
         "float": { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-12px)" } },
         "shimmer": { "0%": { backgroundPosition: "-1000px 0" }, "100%": { backgroundPosition: "1000px 0" } },
+        "pulse-glow": {
+          "0%,100%": { boxShadow: "0 0 0 0 hsla(var(--primary), 0.55), 0 10px 25px -5px hsla(var(--primary), 0.35)" },
+          "50%": { boxShadow: "0 0 0 10px hsla(var(--primary), 0), 0 12px 30px -5px hsla(var(--primary), 0.55)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -82,6 +86,7 @@ export default {
         "fade-in": "fade-in 0.6s ease-out both",
         "scale-in": "scale-in 0.5s cubic-bezier(0.22,1,0.36,1) both",
         "float": "float 6s ease-in-out infinite",
+        "pulse-glow": "pulse-glow 1.5s ease-in-out infinite",
       },
     },
   },
