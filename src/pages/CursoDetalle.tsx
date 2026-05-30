@@ -270,13 +270,18 @@ const CursoDetalle = () => {
                   <SidebarRow label="Modalidad" value={course.mode} />
                 </ul>
 
+                <div className="-mt-1">
+                  <SeatCounter courseSlug={course.slug} className="bg-white/10 border-white/30 text-white" />
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setEnrollOpen(true)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-coral text-white px-6 py-3.5 text-sm font-semibold transition-all shadow-lg"
+                  disabled={soldOut}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-coral text-white px-6 py-3.5 text-sm font-semibold transition-all shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary"
                 >
                   <MessageCircle size={16} />
-                  Inscribirme ahora
+                  {soldOut ? "Inscripción cerrada" : "Inscribirme ahora"}
                 </button>
                 <a
                   href="https://wa.me/34604065849?text=Hola,%20quiero%20hacer%20la%20prueba%20de%20ubicación%20gratuita."
