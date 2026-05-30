@@ -20,6 +20,7 @@ import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
 import { courses } from "@/data/courses";
 import RegistrationModal from "@/components/michigan/RegistrationModal";
+import SeatCounter, { useSeats } from "@/components/michigan/SeatCounter";
 
 const SITE_URL = "https://michigan-bloom-landing.lovable.app";
 
@@ -28,6 +29,8 @@ const CursoDetalle = () => {
   const course = courses.find((c) => c.slug === slug);
   const others = courses.filter((c) => c.slug !== slug);
   const [enrollOpen, setEnrollOpen] = useState(false);
+  const seats = useSeats(slug ?? "");
+  const soldOut = seats !== null && seats <= 0;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -145,14 +148,19 @@ const CursoDetalle = () => {
                 <Pill icon={Monitor} label={course.mode} />
               </div>
 
+              <div className="mt-6">
+                <SeatCounter courseSlug={course.slug} />
+              </div>
+
               <div className="mt-10 flex flex-wrap gap-4 items-center">
                 <button
                   type="button"
                   onClick={() => setEnrollOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-7 py-4 text-base font-semibold shadow-red transition-all hover:-translate-y-0.5"
+                  disabled={soldOut}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-7 py-4 text-base font-semibold shadow-red transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   <MessageCircle size={18} />
-                  Inscribirme ahora
+                  {soldOut ? "Inscripción cerrada" : "Inscribirme ahora"}
                 </button>
                 <div className="text-white">
                   <div className="text-xs uppercase tracking-widest text-white/70">
@@ -262,13 +270,18 @@ const CursoDetalle = () => {
                   <SidebarRow label="Modalidad" value={course.mode} />
                 </ul>
 
+                <div className="-mt-1">
+                  <SeatCounter courseSlug={course.slug} className="bg-white/10 border-white/30 text-white" />
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setEnrollOpen(true)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-coral text-white px-6 py-3.5 text-sm font-semibold transition-all shadow-lg"
+                  disabled={soldOut}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-coral text-white px-6 py-3.5 text-sm font-semibold transition-all shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary"
                 >
                   <MessageCircle size={16} />
-                  Inscribirme ahora
+                  {soldOut ? "Inscripción cerrada" : "Inscribirme ahora"}
                 </button>
                 <a
                   href="https://wa.me/34604065849?text=Hola,%20quiero%20hacer%20la%20prueba%20de%20ubicación%20gratuita."
