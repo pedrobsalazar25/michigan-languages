@@ -75,8 +75,8 @@ export default {
         "float": { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-12px)" } },
         "shimmer": { "0%": { backgroundPosition: "-1000px 0" }, "100%": { backgroundPosition: "1000px 0" } },
         "pulse-glow": {
-          "0%,100%": { boxShadow: "0 0 0 0 hsla(var(--primary), 0.55), 0 10px 25px -5px hsla(var(--primary), 0.35)" },
-          "50%": { boxShadow: "0 0 0 10px hsla(var(--primary), 0), 0 12px 30px -5px hsla(var(--primary), 0.55)" },
+          "0%,100%": { boxShadow: "0 0 0 0 hsl(var(--primary) / 0.55), 0 10px 25px -5px hsl(var(--primary) / 0.35)" },
+          "50%": { boxShadow: "0 0 0 10px hsl(var(--primary) / 0), 0 12px 30px -5px hsl(var(--primary) / 0.55)" },
         },
       },
       animation: {
