@@ -70,9 +70,6 @@ const CursoDetalle = () => {
     ],
   };
 
-  const waUrl = `https://wa.me/34604065849?text=${encodeURIComponent(
-    `Hola, quiero inscribirme en el "${course.title}" (${course.level}). ¿Podrían darme más información?`,
-  )}`;
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
