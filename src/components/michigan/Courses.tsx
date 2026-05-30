@@ -28,6 +28,7 @@ export default function Courses() {
       return null;
     }
   });
+  const [enrolling, setEnrolling] = useState<Course | null>(null);
 
   useEffect(() => {
     try {
