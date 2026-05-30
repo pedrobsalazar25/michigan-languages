@@ -19,6 +19,7 @@ import Header from "@/components/michigan/Header";
 import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
 import { courses } from "@/data/courses";
+import RegistrationModal from "@/components/michigan/RegistrationModal";
 
 const SITE_URL = "https://michigan-bloom-landing.lovable.app";
 
