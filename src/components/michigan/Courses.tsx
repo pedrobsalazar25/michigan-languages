@@ -9,6 +9,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { courses as sharedCourses, type Course as SharedCourse } from "@/data/courses";
+import RegistrationModal from "./RegistrationModal";
 
 type Course = SharedCourse;
 
@@ -27,6 +28,7 @@ export default function Courses() {
       return null;
     }
   });
+  const [enrolling, setEnrolling] = useState<Course | null>(null);
 
   useEffect(() => {
     try {
@@ -101,7 +103,7 @@ export default function Courses() {
                   <div className="flex flex-col gap-2 items-end">
                     <button
                       type="button"
-                      onClick={() => setSelected(c)}
+                      onClick={() => setEnrolling(c)}
                       className="group inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary transition-all"
                     >
                       Matricularse
@@ -227,6 +229,12 @@ export default function Courses() {
           )}
         </DialogContent>
       </Dialog>
+
+      <RegistrationModal
+        open={!!enrolling}
+        onOpenChange={(o) => !o && setEnrolling(null)}
+        courseTitle={enrolling?.title ?? ""}
+      />
     </section>
   );
 }

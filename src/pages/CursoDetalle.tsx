@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
@@ -19,6 +19,7 @@ import Header from "@/components/michigan/Header";
 import Footer from "@/components/michigan/Footer";
 import BottomNav from "@/components/michigan/BottomNav";
 import { courses } from "@/data/courses";
+import RegistrationModal from "@/components/michigan/RegistrationModal";
 
 const SITE_URL = "https://michigan-bloom-landing.lovable.app";
 
@@ -26,6 +27,7 @@ const CursoDetalle = () => {
   const { slug } = useParams<{ slug: string }>();
   const course = courses.find((c) => c.slug === slug);
   const others = courses.filter((c) => c.slug !== slug);
+  const [enrollOpen, setEnrollOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -68,9 +70,6 @@ const CursoDetalle = () => {
     ],
   };
 
-  const waUrl = `https://wa.me/34604065849?text=${encodeURIComponent(
-    `Hola, quiero inscribirme en el "${course.title}" (${course.level}). ¿Podrían darme más información?`,
-  )}`;
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -147,15 +146,14 @@ const CursoDetalle = () => {
               </div>
 
               <div className="mt-10 flex flex-wrap gap-4 items-center">
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setEnrollOpen(true)}
                   className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-7 py-4 text-base font-semibold shadow-red transition-all hover:-translate-y-0.5"
                 >
                   <MessageCircle size={18} />
-                  Inscribirme por WhatsApp
-                </a>
+                  Inscribirme ahora
+                </button>
                 <div className="text-white">
                   <div className="text-xs uppercase tracking-widest text-white/70">
                     Inversión
@@ -264,15 +262,14 @@ const CursoDetalle = () => {
                   <SidebarRow label="Modalidad" value={course.mode} />
                 </ul>
 
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setEnrollOpen(true)}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-coral text-white px-6 py-3.5 text-sm font-semibold transition-all shadow-lg"
                 >
                   <MessageCircle size={16} />
-                  Inscribirme por WhatsApp
-                </a>
+                  Inscribirme ahora
+                </button>
                 <a
                   href="https://wa.me/34604065849?text=Hola,%20quiero%20hacer%20la%20prueba%20de%20ubicación%20gratuita."
                   target="_blank"
@@ -345,6 +342,12 @@ const CursoDetalle = () => {
         <Footer />
       </div>
       <BottomNav />
+
+      <RegistrationModal
+        open={enrollOpen}
+        onOpenChange={setEnrollOpen}
+        courseTitle={course.title}
+      />
     </div>
   );
 };
