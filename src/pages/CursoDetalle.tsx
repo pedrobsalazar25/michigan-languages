@@ -29,6 +29,8 @@ const CursoDetalle = () => {
   const course = courses.find((c) => c.slug === slug);
   const others = courses.filter((c) => c.slug !== slug);
   const [enrollOpen, setEnrollOpen] = useState(false);
+  const seats = useSeats(slug ?? "");
+  const soldOut = seats !== null && seats <= 0;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
