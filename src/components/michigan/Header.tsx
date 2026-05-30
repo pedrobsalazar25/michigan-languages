@@ -34,7 +34,7 @@ export default function Header() {
       <div className="container">
         <div
           className={`flex items-center justify-between rounded-2xl px-4 md:px-6 py-3 transition-all duration-500 ${
-            scrolled ? "glass shadow-card" : "bg-transparent"
+            scrolled ? "glass shadow-card bg-slate-50" : "bg-transparent"
           }`}
         >
           <a
