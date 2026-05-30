@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MessageCircle, Mail, GraduationCap } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const SCHEDULES = [
   "Mañana: 8:00 a.m. – 11:30 a.m.",
@@ -17,14 +18,16 @@ type Props = {
   open: boolean;
   onOpenChange: (o: boolean) => void;
   courseTitle: string;
+  courseSlug: string;
 };
 
-export default function RegistrationModal({ open, onOpenChange, courseTitle }: Props) {
+export default function RegistrationModal({ open, onOpenChange, courseTitle, courseSlug }: Props) {
   const [nombre, setNombre] = useState("");
   const [telefono, setTelefono] = useState("");
   const [horario, setHorario] = useState("");
   const [isDesktop, setIsDesktop] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 768px)");
@@ -52,7 +55,7 @@ export default function RegistrationModal({ open, onOpenChange, courseTitle }: P
     return null;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const err = validate();
     if (err) {
@@ -60,9 +63,23 @@ export default function RegistrationModal({ open, onOpenChange, courseTitle }: P
       return;
     }
     setError(null);
+    setSubmitting(true);
 
     const n = nombre.trim();
     const t = telefono.trim();
+
+    // Persist registration (best-effort; do not block WhatsApp/email if it fails)
+    try {
+      await supabase.from("registrations").insert({
+        course_slug: courseSlug,
+        course_title: courseTitle,
+        nombre: n,
+        telefono: t,
+        horario,
+      });
+    } catch {
+      /* non-blocking */
+    }
 
     if (isDesktop) {
       const subject = `Nueva inscripción - ${courseTitle}`;
@@ -72,6 +89,7 @@ export default function RegistrationModal({ open, onOpenChange, courseTitle }: P
       const msg = `Nueva inscripción - Michigan Languages Center\n\nNombre: ${n}\nTeléfono: ${t}\nCurso: ${courseTitle}\nHorario: ${horario}`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
+    setSubmitting(false);
     onOpenChange(false);
   };
 
@@ -147,17 +165,18 @@ export default function RegistrationModal({ open, onOpenChange, courseTitle }: P
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 text-sm font-semibold transition-all shadow-lg"
+              disabled={submitting}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 text-sm font-semibold transition-all shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isDesktop ? (
                 <>
                   <Mail size={16} />
-                  Enviar inscripción
+                  {submitting ? "Enviando…" : "Enviar inscripción"}
                 </>
               ) : (
                 <>
                   <MessageCircle size={16} />
-                  Enviar por WhatsApp
+                  {submitting ? "Enviando…" : "Enviar por WhatsApp"}
                 </>
               )}
             </button>

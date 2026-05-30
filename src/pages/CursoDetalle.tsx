@@ -360,6 +360,7 @@ const CursoDetalle = () => {
         open={enrollOpen}
         onOpenChange={setEnrollOpen}
         courseTitle={course.title}
+        courseSlug={course.slug}
       />
     </div>
   );

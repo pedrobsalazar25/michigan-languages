@@ -174,6 +174,7 @@ export default function Courses() {
         open={!!enrolling}
         onOpenChange={(o) => !o && setEnrolling(null)}
         courseTitle={enrolling?.title ?? ""}
+        courseSlug={enrolling?.slug ?? ""}
       />
     </section>
   );

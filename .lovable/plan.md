@@ -1,64 +1,42 @@
-## Mobile performance optimization plan
+# Panel de administración para inscripciones
 
-Goal: improve mobile LCP, TBT, and total bytes downloaded on first paint without changing the design.
+## Lo que tendrás
 
-### 1. Hero — fix LCP and reduce initial image bytes
+- **URL del admin:** `/admin` (login en `/admin/login`)
+- **Usuario y contraseña:** los creas tú la primera vez. No vienen "por defecto" — por seguridad, tú registras tu propio email + contraseña y ese usuario queda marcado como admin.
+- **Cómo funciona el primer admin:** en `/admin/login` aparecerá un botón **"Crear cuenta admin"** que solo está activo mientras no exista ningún admin. Lo usas una vez con tu email/contraseña y queda bloqueado para el resto.
 
-`Hero.tsx` currently renders all 4 slide `<img>` tags at mount, so mobile downloads ~350 KB of WebP up front (only 1 is visible). Plus all 4 JPG fallbacks are imported.
+## Flujo completo
 
-Changes:
-- Render only the **active slide** (and optionally pre-mount the next one) instead of all four. Other slides mount lazily after first interaction or after the autoplay timer reaches them.
-- Add `<link rel="preload" as="image" type="image/webp" href={heroKidsW} fetchpriority="high">` injected via `Helmet` for the first slide so it starts downloading before React boots.
-- Drop the `.jpg` imports from the bundle — keep WebP only (every modern mobile browser supports WebP; the few legacy fallbacks aren't worth the duplicate asset graph). Use a tiny inline 1px placeholder as `<img src>`.
-- Replace 2 large blurred decorative blobs with a single static one on screens `< md` (they're GPU-expensive on low-end Android).
+1. **Formulario de inscripción** (público): además de abrir WhatsApp/email como ahora, guarda la inscripción en la base de datos con estado `pendiente`.
+2. **`/admin`** (protegido): tabla con todas las inscripciones — nombre, teléfono, curso, horario, fecha, estado, método de pago, comprobante.
+3. **Marcar como pagado:** en cada fila, botón "Marcar como pagado" abre un diálogo con:
+   - Método de pago (Pago móvil, Transferencia, Divisas, Zelle)
+   - Subida de imagen del comprobante
+4. **Asientos:** `course_seats.available_seats` baja **solo cuando** el estado cambia a `pagado` (no al recibir la inscripción). Si revertes a pendiente, el cupo regresa.
+5. **Tiempo real:** la tabla se actualiza sola cuando entra una nueva inscripción.
 
-### 2. Code-split below-the-fold sections
+## Backend (Lovable Cloud)
 
-`Index.tsx` eagerly imports `Gallery`, `Testimonials`, `Allies`, `FAQ`, `CTA`, `Method`, `Services`. On mobile these aren't visible for several seconds but inflate initial JS.
+**Tablas nuevas**
+- `registrations` — curso, nombre, teléfono, horario, estado (`pendiente` | `pagado`), método de pago, URL del comprobante, fechas.
+- `user_roles` + enum `app_role` + función `has_role()` — patrón seguro estándar (los roles nunca van en `profiles` para evitar escalada de privilegios).
 
-Changes:
-- Convert `Gallery`, `Testimonials`, `Allies`, `FAQ`, `Method`, `Services` to `React.lazy()` with `<Suspense fallback={null}>`.
-- Wrap each in an `IntersectionObserver`-gated mount (or simply `Suspense` — Vite will create separate chunks loaded on demand once React renders them).
+**Storage**
+- Bucket privado `payment-proofs`. Solo admins pueden leer/escribir; las imágenes se sirven vía URLs firmadas.
 
-### 3. Responsive images (`srcSet` + `sizes`)
+**Trigger**
+- Al pasar `pendiente → pagado`: decrementa `course_seats.available_seats` de forma atómica (no baja de 0).
+- Al revertir o borrar una inscripción pagada: incrementa de vuelta.
 
-Hero/gallery WebPs are served at full desktop resolution to phones. A 390 px-wide phone doesn't need a 1920 px image.
+**RLS**
+- Cualquiera puede INSERT en `registrations` (para que el formulario público funcione).
+- Solo admins pueden SELECT / UPDATE / DELETE.
 
-Changes:
-- Generate 2 widths per hero/gallery image at build time (e.g. 768w and 1600w) using a small Node script that runs once and writes new files into `src/assets/michigan/`.
-- Update `Hero.tsx` and `Gallery.tsx` `<source>` tags with `srcSet="img-768.webp 768w, img-1600.webp 1600w"` and appropriate `sizes`.
-- Expected savings: 40–60% image bytes on mobile.
+## Notas técnicas
 
-### 4. Preload + font hygiene
+- Auth por email + contraseña, con auto-confirm activado para que puedas entrar inmediatamente sin verificar email.
+- El decremento de cupos vive en un trigger de Postgres, no en el cliente — imposible de manipular desde el navegador.
+- Los comprobantes se guardan en bucket privado y se sirven con URLs firmadas que caducan.
 
-- Audit `index.html` and `index.css` for `@import` of Google Fonts. If present, switch to `<link rel="preconnect">` + `<link rel="preload" as="font" crossorigin>` for the one weight used above the fold; lazy-load the rest with `font-display: swap`.
-
-### 5. Mobile-only CSS lightening
-
-- In `Hero.tsx`, gate the second blur blob and the `backdrop-blur` glass effects behind `md:` breakpoints. Backdrop-blur is one of the most expensive CSS properties on mobile GPUs.
-- Reduce the hero's `[clip-path:ellipse(...)]` decoration on small screens (cheap but adds paint area).
-
-### 6. Defer non-critical work
-
-- `BottomNav` mounts on every page — verify it doesn't bring heavy icons. (Quick check during implementation.)
-- Move `useReveal` IntersectionObserver setup to `requestIdleCallback` so it doesn't compete with first paint.
-
-### Out of scope (handled by separate plans)
-
-- Prerendering / SSG (already in `.lovable/plan.md` step 3).
-- Switching to a CDN-backed image transformer.
-
-### Technical notes
-
-- New build script: `scripts/resize-images.mjs` using `sharp`, run via `bun run resize:images` before commits when adding new assets. Add `sharp` as a devDependency.
-- Suspense boundaries: one shared boundary per "below-the-fold group" to avoid layout jank.
-- Preload tag for hero LCP must be in `index.html` (not Helmet) so it fires before JS — but the file path needs Vite's hashed output. Workaround: import the asset URL in `Hero.tsx` and inject the preload via `Helmet` on first render; that's still earlier than the `<img>` mount.
-
-### Expected impact (rough, based on code review)
-
-- Initial JS: ~30–40% smaller after code-splitting.
-- Hero image bytes on mobile: ~250 KB → ~60 KB.
-- LCP on mid-range Android: ~1.5–2.5s improvement.
-- TBT: meaningful drop from removing eager mounts of Gallery/Testimonials.
-
-After implementing, I'll suggest you re-run PageSpeed Insights to confirm the wins and identify any remaining items (likely third-party scripts or font-related).
+Aprueba el plan y lo construyo, luego te confirmo aquí los pasos exactos para crear tu cuenta admin.
