@@ -7,6 +7,7 @@ import Stats from "@/components/michigan/Stats";
 import About from "@/components/michigan/About";
 import Courses from "@/components/michigan/Courses";
 import BottomNav from "@/components/michigan/BottomNav";
+import TawkChat from "@/components/michigan/TawkChat";
 
 // Below-the-fold sections — code-split to shrink initial JS on mobile.
 const Method = lazy(() => import("@/components/michigan/Method"));
@@ -64,6 +65,7 @@ const Index = () => {
           </Suspense>
         </div>
         <BottomNav />
+        <TawkChat />
       </div>
     </>
   );
