@@ -103,7 +103,7 @@ export default function Courses() {
                   <div className="flex flex-col gap-2 items-end">
                     <button
                       type="button"
-                      onClick={() => setSelected(c)}
+                      onClick={() => setEnrolling(c)}
                       className="group inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary transition-all"
                     >
                       Matricularse
