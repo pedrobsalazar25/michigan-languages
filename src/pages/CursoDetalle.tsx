@@ -342,6 +342,12 @@ const CursoDetalle = () => {
         <Footer />
       </div>
       <BottomNav />
+
+      <RegistrationModal
+        open={enrollOpen}
+        onOpenChange={setEnrollOpen}
+        courseTitle={course.title}
+      />
     </div>
   );
 };
