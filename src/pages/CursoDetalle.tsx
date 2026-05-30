@@ -148,14 +148,19 @@ const CursoDetalle = () => {
                 <Pill icon={Monitor} label={course.mode} />
               </div>
 
+              <div className="mt-6">
+                <SeatCounter courseSlug={course.slug} />
+              </div>
+
               <div className="mt-10 flex flex-wrap gap-4 items-center">
                 <button
                   type="button"
                   onClick={() => setEnrollOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-7 py-4 text-base font-semibold shadow-red transition-all hover:-translate-y-0.5"
+                  disabled={soldOut}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground px-7 py-4 text-base font-semibold shadow-red transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   <MessageCircle size={18} />
-                  Inscribirme ahora
+                  {soldOut ? "Inscripción cerrada" : "Inscribirme ahora"}
                 </button>
                 <div className="text-white">
                   <div className="text-xs uppercase tracking-widest text-white/70">
