@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { courses as sharedCourses, type Course as SharedCourse } from "@/data/courses";
 import RegistrationModal from "./RegistrationModal";
+import SeatCounter, { useSeats } from "./SeatCounter";
 
 type Course = SharedCourse;
 
