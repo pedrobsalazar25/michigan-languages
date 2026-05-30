@@ -178,3 +178,82 @@ export default function Courses() {
     </section>
   );
 }
+
+function CourseCard({ c, onEnroll }: { c: Course; onEnroll: () => void }) {
+  const seats = useSeats(c.slug);
+  const soldOut = seats !== null && seats <= 0;
+
+  return (
+    <article className="reveal glass-card overflow-hidden flex flex-col">
+      <div className="relative h-56 overflow-hidden">
+        <picture>
+          <source srcSet={c.imgWebp} type="image/webp" />
+          <img
+            src={c.img}
+            alt={c.title}
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
+        <span
+          className={`absolute top-4 left-4 ${c.badgeBg} text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg`}
+        >
+          {c.badge}
+        </span>
+      </div>
+
+      <div className="p-6 flex flex-col flex-1">
+        <h3 className="text-xl font-bold text-navy dark:text-foreground leading-snug">
+          {c.title}
+        </h3>
+
+        <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <BookOpen size={16} className="text-dusty-purple" />
+            {c.lessons}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Users size={16} className="text-dusty-purple" />
+            {c.mode}
+          </span>
+        </div>
+
+        <div className="mt-4">
+          <SeatCounter courseSlug={c.slug} />
+        </div>
+
+        <div className="mt-6 pt-5 border-t border-border flex items-center justify-between gap-3">
+          <div>
+            <div className="text-xs text-muted-foreground uppercase tracking-widest">
+              Inversión
+            </div>
+            <div className="text-2xl font-extrabold text-primary">{c.price}</div>
+          </div>
+          <div className="flex flex-col gap-2 items-end">
+            <button
+              type="button"
+              onClick={onEnroll}
+              disabled={soldOut}
+              className="group inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary transition-all disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-navy"
+            >
+              {soldOut ? "Inscripción cerrada" : (
+                <>
+                  Matricularse
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                </>
+              )}
+            </button>
+            <Link
+              to={`/cursos/${c.slug}`}
+              className="text-xs font-semibold text-navy/70 dark:text-foreground/70 hover:text-primary transition-colors"
+            >
+              Ver detalle →
+            </Link>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
